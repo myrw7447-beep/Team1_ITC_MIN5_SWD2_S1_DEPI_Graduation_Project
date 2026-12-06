@@ -1,16 +1,36 @@
-# React + Vite
+# شفا SHIFA
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+منصة إدارة رعاية صحية بثلاث بوابات: المريض والطبيب والإدارة.
 
-Currently, two official plugins are available:
+## التشغيل
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+npm install
+npm run dev
+```
 
-## React Compiler
+## هيكل الفولدرات
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+  components/    مكونات مشتركة (Sidebar, Topbar, StatCard, StatusBadge ...)
+  context/       الثيم والـ auth
+  layouts/       DashboardLayout
+  routes/        patientRoutes / doctorRoutes / adminRoutes
+  services/      api.js
+  pages/
+    public/      Landing, RoleSelect, Login
+    patient/     صفحات المريض
+    doctor/      صفحات الطبيب
+    admin/       صفحات الإدارة
+    shared/      الرسائل والمساعد الذكي
+```
 
-## Expanding the Oxlint configuration
+## توزيع الصفحات
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- الصفحات العامة: Marwa
+- pages/patient: الشخص التالت
+- pages/doctor و pages/admin: الشخص الرابع
+- pages/shared: أي حد فاضي
+
+كل شخص بيعدل في فولدر صفحاته وملف الـ routes الخاص بدوره بس.
