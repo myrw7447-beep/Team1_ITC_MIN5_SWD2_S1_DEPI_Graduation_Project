@@ -1,183 +1,160 @@
-# SHIFA (شفا)
-
-> SHIFA (شفا) brings patient care, clinical workflows, and platform administration together in one role-based healthcare experience.
+﻿# SHIFA (شفا)
 
 <p align="center">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
   <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white">
   <img alt="React Router 7" src="https://img.shields.io/badge/React_Router-7-ca4245?logo=reactrouter&logoColor=white">
   <img alt="Bootstrap 5" src="https://img.shields.io/badge/Bootstrap-5-7952b3?logo=bootstrap&logoColor=white">
+  <img alt="JavaScript ES Modules" src="https://img.shields.io/badge/JavaScript-ES_Modules-f7df1e?logo=javascript&logoColor=222">
 </p>
 
-SHIFA is organized around three dedicated workspaces: Patient, Doctor, and Admin.
+**A role-based healthcare portal connecting patients, doctors, and administrators in one clear digital experience.**
 
 ## Table of Contents
 
-- [Project Title and Overview](#project-title-and-overview)
-- [Project Vision and Objectives](#project-vision-and-objectives)
+- [Project Overview](#project-overview)
+  - [The Problem](#the-problem)
+  - [Our Solution](#our-solution)
+- [Project Objectives](#project-objectives)
 - [Key Features](#key-features)
-- [User Roles and Permissions](#user-roles-and-permissions)
-- [Screenshots and Demo](#screenshots-and-demo)
+- [User Roles](#user-roles)
 - [Technologies and Tools](#technologies-and-tools)
 - [System Architecture](#system-architecture)
 - [Project Structure](#project-structure)
-- [Installation and Setup](#installation-and-setup)
 - [Application Workflow](#application-workflow)
-- [License and Acknowledgments](#license-and-acknowledgments)
+- [Installation and Setup](#installation-and-setup)
+- [Running the Project](#running-the-project)
+- [Future Improvements](#future-improvements)
+- [Acknowledgments](#acknowledgments)
 
-## Project Title and Overview
+## Project Overview
 
-SHIFA (شفا) is a healthcare platform that brings patient care, clinical workflows, and platform administration together in one role-based experience. Its three primary roles—Patient, Doctor, and Admin—have dedicated workspaces and navigation tailored to their responsibilities.
+SHIFA (شفا) is a healthcare portal that brings patient-facing health sections, doctor workflows, and administrative views into a shared role-based application. Its interface groups related tasks by user role, supports Arabic and English, and adapts layout direction and appearance to the selected language and theme.
 
-The application combines public entry pages with role-specific dashboards and healthcare modules. Arabic and English language support, right-to-left and left-to-right layouts, and light and dark themes help make the interface accessible to a wider range of users.
+### The Problem
 
-## Project Vision and Objectives
+Healthcare journeys involve several people and types of information. When appointment access, patient records, clinical work, and service administration are spread across separate interfaces, it can be harder for users to find the information relevant to their role.
 
-### Vision
+### Our Solution
 
-Create a unified digital healthcare experience where patients can organize their care, doctors can manage patient-related workflows, and administrators can oversee platform operations.
+SHIFA organizes these experiences into dedicated Patient, Doctor, and Admin workspaces. Public pages guide users into the appropriate workspace, while shared navigation and reusable interface components provide a consistent experience across the application.
 
-### Objectives
+## Project Objectives
 
-- Bring the Patient, Doctor, and Admin experiences together in one application.
-- Organize appointment, patient information, clinical record, and administration sections by role.
-- Provide clear navigation and consistent interface patterns across the platform.
-- Support Arabic and English, right-to-left and left-to-right layouts, and light and dark themes.
-
-### Value for users
-
-SHIFA gives each role a dedicated workspace while keeping common navigation and interface patterns consistent across the application.
+- Bring Patient, Doctor, and Admin workspaces together under one application.
+- Organize healthcare and administration sections around each role.
+- Make the main areas easy to find through clear navigation and page structure.
+- Support Arabic and English interface text with right-to-left and left-to-right layouts.
+- Provide light and dark display themes.
+- Use shared React components and role-specific route groups to structure the interface.
 
 ## Key Features
 
-SHIFA organizes its healthcare workspace around three user roles, supported by public entry pages and shared interface components.
+### Public Experience
 
-### Public Pages
-
-- Landing page with project introduction, feature highlights, and expandable FAQ content.
+- Landing page with project introduction, feature highlights, and expandable FAQ items.
 - Role selection for Patient, Doctor, and Admin.
-- Role-specific login pages.
-- Patient registration with required-field, password-length, and password-match checks.
-- Forgot-password screen with confirmation feedback.
-- Arabic/English language and light/dark theme controls.
+- Role-specific login screens.
+- Patient registration form with required-field, password-length, and password-match validation.
+- Forgot-password page with confirmation feedback.
+- Language and theme controls.
 
 ### Patient Workspace
 
-The Patient area brings together the following sections:
+The Patient route group includes the following pages and shared screens:
 
 - Dashboard and health overview.
 - Appointments and appointment booking.
-- Medical history and FHIR record access.
-- Doctors, lab results, medications, and notifications.
-- Profile, Messages, and AI Assistant.
+- Medical history.
+- Doctors.
+- FHIR record section.
+- Lab results and medications.
+- Notifications and profile.
+- Shared Messages and AI Assistant screens.
 
 ### Doctor Workspace
 
-- Dashboard with appointment overview, summary cards, and quick navigation.
-- Appointment search, filtering, and status controls.
-- Patient search and status filtering, with patient detail pages.
-- Patient details organized into overview, medical history, and visit sections.
-- Clinical notes with search and add, edit, and delete controls.
-- Prescriptions and lab results with search, filters, and record management controls.
-- FHIR-style health record browsing, resource filters, and record details.
+- Dashboard with summary cards, appointment overview, and quick links.
+- Appointment list with search, filtering, and status controls.
+- Patient list with search and status filtering, plus patient detail views.
+- Patient details organized into overview, medical history, and visits.
+- Clinical notes with search and add, edit, and delete interactions.
+- Prescriptions and lab results with search, filters, and record management interactions.
+- FHIR-style records with resource filtering and a details view.
 - Notifications with filtering, read-state controls, and removal actions.
 - Profile editing and password form.
-- Messages and AI Assistant screens.
+- Shared Messages and AI Assistant screens.
 
 ### Admin Workspace
 
-- Dashboard with platform summary cards, navigation shortcuts, and activity summary.
-- Patient, doctor, appointment, user/role, and activity-log sections with search.
-- Statistics dashboard.
-- Settings controls.
+- Dashboard with platform summary cards, shortcuts, and activity summary.
+- Patient, doctor, appointment, users/roles, and activity-log sections with searchable tables.
+- Statistics page with summary indicators.
+- Settings page with configurable interface controls.
 
-### Shared Experience
+### Shared Interface
 
-- Role-based dashboard navigation and reusable page components.
+- Role-based dashboard layout and navigation.
+- Reusable page headers, cards, status labels, tables, and dialogs.
 - Translation dictionaries and language context for Arabic and English.
-- Layout direction that follows the selected language.
+- Right-to-left and left-to-right layout direction.
 - Theme context for light and dark appearance.
 
-## User Roles and Permissions
+## User Roles
 
 | Role | Workspace |
 | --- | --- |
-| Patient | Health overview, appointments, booking, medical history, doctors, FHIR records, lab results, medications, notifications, profile, Messages, and AI Assistant. |
-| Doctor | Appointment and patient workflows, patient details, clinical notes, prescriptions, lab results, FHIR-style records, notifications, profile, Messages, and AI Assistant. |
-| Admin | Platform overview, patient and doctor sections, appointments, users and roles, statistics, activity log, and settings. |
+| **Patient** | Health overview, appointment and booking pages, medical history, doctors, FHIR, lab results, medications, notifications, profile, Messages, and AI Assistant. |
+| **Doctor** | Appointment and patient workflows, patient details, clinical notes, prescriptions, lab results, FHIR-style records, notifications, profile, Messages, and AI Assistant. |
+| **Admin** | Platform dashboard, patient and doctor sections, appointments, users and roles, statistics, activity log, and settings. |
 
-The application routes users to role-specific areas and provides navigation for the sections listed above.
-
-## Screenshots and Demo
-
-The following images present SHIFA's public entry and role-specific dashboard interfaces.
-
-### Landing Page
-
-![SHIFA Landing Page](docs/readme-assets/landing-page.png)
-
-### Role Selection
-
-![SHIFA Role Selection](docs/readme-assets/role-selection.png)
-
-### Patient Dashboard
-
-![SHIFA Patient Dashboard](docs/readme-assets/patient-dashboard.png)
-
-### Doctor Dashboard
-
-![SHIFA Doctor Dashboard](docs/readme-assets/doctor-dashboard.png)
-
-### Admin Dashboard
-
-![SHIFA Admin Dashboard](docs/readme-assets/admin-dashboard.png)
-
-To open the application locally, follow [Installation and Setup](#installation-and-setup).
+Role-specific route groups and the shared dashboard layout organize access and navigation for each workspace.
 
 ## Technologies and Tools
 
-Versions below are based on the project manifest and lockfile available in this repository.
+Dependency versions below reflect the project lockfile.
 
-| Area | Technology | Use in this repository |
-| --- | --- | --- |
-| Frontend library | React 19.3.1 | UI components and application state |
-| Build and development | Vite 8.3.8 | Local development server and production build |
-| Routing | React Router DOM 7.18.6 | Public and role-specific page routes |
-| CSS framework | Bootstrap 5.3.9 | Layout and interface styling utilities |
-| Icons | Bootstrap Icons 1.13.2 | Interface icons |
-| Linting | Oxlint 1.94.0 | Static code lint command |
-| Language | JavaScript (ES modules) | Frontend source code |
-| Fonts | Google Fonts (Cairo) | Arabic and interface typography, loaded by the HTML entry page |
+| Category | Technology | Version | Use |
+| --- | --- | ---: | --- |
+| UI library | React | 19.3.1 | Component-based interface |
+| DOM rendering | React DOM | 19.3.1 | Mounts the React application |
+| Routing | React Router DOM | 7.18.6 | Public routes and role-specific workspaces |
+| CSS framework | Bootstrap | 5.3.9 | Layout, responsive utilities, and interface styling |
+| Icons | Bootstrap Icons | 1.13.2 | Interface icons |
+| Build tool | Vite | 8.3.8 | Development server and production builds |
+| React integration | Vite React plugin | 6.3.0 | React support in Vite |
+| Linting | Oxlint | 1.94.0 | JavaScript and JSX linting |
+| Language | JavaScript with ES modules | — | Application source |
+| Typography | Google Fonts: Cairo | — | Arabic and interface text |
 
 ## System Architecture
 
-The application is organized as a React single-page frontend. Vite provides the development server and production build; React renders the interface; React Router composes public routes and role-specific workspaces. Shared contexts provide language, theme, and session state, while reusable components and role-specific pages compose each view.
+SHIFA is structured as a React single-page application. The entry point mounts the application inside shared language, theme, and session contexts. React Router composes the public pages and role-specific route groups. A shared dashboard layout and reusable components provide common navigation and page structure.
 
 ~~~mermaid
 flowchart TD
     Browser[Browser]
     Entry[index.html and src/main.jsx]
-    Contexts[Language, Theme, and Session Contexts]
-    Routes[App routes and role route definitions]
+    Contexts[Language, theme, and session contexts]
+    App[App route composition]
     Public[Public pages]
-    Patient[Patient workspace]
-    Doctor[Doctor workspace]
-    Admin[Admin workspace]
-    Shared[Shared components and screens]
-    Data[Page data and state]
+    Patient[Patient routes]
+    Doctor[Doctor routes]
+    Admin[Admin routes]
+    Layout[Shared dashboard layout]
+    Components[Reusable components]
+    Pages[Role-specific page content]
 
-    Browser --> Entry --> Contexts --> Routes
-    Routes --> Public
-    Routes --> Patient
-    Routes --> Doctor
-    Routes --> Admin
-    Public --> Shared
-    Patient --> Shared
-    Doctor --> Shared
-    Admin --> Shared
-    Patient --> Data
-    Doctor --> Data
-    Admin --> Data
+    Browser --> Entry --> Contexts --> App
+    App --> Public
+    App --> Patient
+    App --> Doctor
+    App --> Admin
+    Patient --> Layout
+    Doctor --> Layout
+    Admin --> Layout
+    Layout --> Components
+    Layout --> Pages
 ~~~
 
 ## Project Structure
@@ -186,96 +163,100 @@ flowchart TD
 .
 ├── public/                 Static public assets
 ├── src/
-│   ├── assets/             Images and other imported assets
-│   ├── components/         Reusable interface components
+│   ├── assets/             Images and imported assets
+│   ├── components/         Shared interface components
 │   ├── context/            Session, language, and theme contexts
 │   ├── data/               Application data
 │   ├── i18n/               Translation dictionaries
 │   ├── layouts/            Shared dashboard layout
 │   ├── pages/
-│   │   ├── admin/           Admin screens
-│   │   ├── doctor/          Doctor screens
-│   │   ├── patient/         Patient workspace pages
-│   │   ├── public/          Landing and account-entry screens
-│   │   └── shared/          Screens shared between roles
-│   ├── routes/              Role-specific route definitions
-│   ├── services/            Request utilities
-│   ├── styles/              Global and page stylesheets
-│   ├── utils/               Small shared utilities
-│   ├── App.jsx              Route composition and access wrappers
-│   └── main.jsx             Application entry point and providers
-├── .env.example             Example frontend API URL setting
-├── index.html               HTML entry document
-├── package.json             Scripts and dependency declarations
-├── package-lock.json        Locked dependency versions
-└── vite.config.js           Vite and React plugin configuration
+│   │   ├── admin/          Admin workspace pages
+│   │   ├── doctor/         Doctor workspace pages
+│   │   ├── patient/        Patient workspace pages
+│   │   ├── public/         Landing and account pages
+│   │   └── shared/         Screens shared between roles
+│   ├── routes/             Role-specific route definitions
+│   ├── services/           Request utilities
+│   ├── styles/             Global and page stylesheets
+│   ├── utils/              Shared utility functions
+│   ├── App.jsx             Route composition
+│   └── main.jsx            Application entry point and providers
+├── index.html              HTML entry document
+├── package.json            Scripts and dependency declarations
+├── package-lock.json       Locked dependency versions
+└── vite.config.js          Vite configuration
 ~~~
+
+## Application Workflow
+
+### Public Entry
+
+1. Open the landing page.
+2. Choose Patient, Doctor, or Admin from Role Selection.
+3. Continue to the role-specific login page or choose patient registration.
+4. Use the language and theme controls to customize the interface.
+
+### Patient Journey
+
+1. Enter the Patient workspace.
+2. Navigate through the health overview, appointments, booking, medical history, doctor, FHIR, lab result, medication, notification, and profile sections.
+3. Open Messages or the AI Assistant from the shared navigation.
+
+### Doctor Journey
+
+1. Open the Doctor dashboard to review summary cards and appointment information.
+2. Search or filter appointments and patients, then open a patient detail view.
+3. Use the clinical notes, prescriptions, lab results, and FHIR sections.
+4. Review notifications and profile information.
+5. Open Messages or the AI Assistant from the shared navigation.
+
+### Admin Journey
+
+1. Open the Admin dashboard for platform summaries and navigation shortcuts.
+2. Browse the patient, doctor, appointment, and users/roles sections.
+3. Review statistics and activity information, and open Settings.
 
 ## Installation and Setup
 
 ### Requirements
 
-- Node.js `^20.19.0` or `>=22.12.0` (as required by the installed Vite release).
+- Node.js version <code>^20.19.0</code> or <code>&gt;=22.12.0</code>, as required by the installed Vite version.
 - npm.
 - Git, if cloning the repository.
 
-### Run locally
+### Clone and Install
 
 ~~~bash
 git clone https://github.com/myrw7447-beep/Team1_ITC_MIN5_SWD2_S1_DEPI_Graduation_Project.git
 cd Team1_ITC_MIN5_SWD2_S1_DEPI_Graduation_Project
 npm ci
+~~~
+
+## Running the Project
+
+Start the local development server:
+
+~~~bash
 npm run dev
 ~~~
 
-Vite prints the local URL in the terminal after the development server starts. Open that URL in a browser.
+Vite prints the local address in the terminal. Open that address in a browser to use SHIFA.
 
-### Available commands
+### Available Commands
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the built application locally |
-| `npm run lint` | Run Oxlint |
+| <code>npm run dev</code> | Start the development server |
+| <code>npm run build</code> | Create a production build in <code>dist/</code> |
+| <code>npm run preview</code> | Preview the production build locally |
+| <code>npm run lint</code> | Run Oxlint |
 
-On Windows PowerShell installations where the npm.ps1 script is blocked by execution policy, use npm.cmd in place of npm.
-
-## Application Workflow
-
-### Public entry
-
-1. Open the landing page.
-2. Choose Patient, Doctor, or Admin from Role Selection.
-3. Continue to the relevant login page, or choose patient registration.
-4. Use the language and theme controls to set the preferred display.
-
-### Patient journey
-
-1. Enter the Patient workspace.
-2. Navigate among the health overview, appointment, booking, medical history, doctor, FHIR, lab result, medication, notification, and profile sections.
-3. Open Messages or the AI Assistant from the shared navigation.
-
-### Doctor journey
-
-1. Open the Doctor dashboard for the appointment overview and quick links.
-2. Search or filter appointments and patients, then open a patient detail view.
-3. Work with clinical notes, prescriptions, lab results, and FHIR-style records.
-4. Review notifications and manage profile details.
-5. Open Messages or the AI Assistant when needed.
-
-### Admin journey
-
-1. Open the Admin dashboard for platform summaries and shortcuts.
-2. Navigate to patient, doctor, appointment, and user/role sections.
-3. Review statistics and activity information, and use the settings section.
+On Windows PowerShell installations where the <code>npm.ps1</code> script is blocked by execution policy, use <code>npm.cmd</code> in place of <code>npm</code>.
 
 ## Future Improvements
 
-SHIFA can continue to evolve through improvements to accessibility, responsive layouts, reporting, performance, and usability as the project team prioritizes future releases.
+Potential future improvements may include expanded accessibility validation, automated coverage for key user journeys, and continued refinement of responsive behavior and reporting.
 
-## License and Acknowledgments
+## Acknowledgments
 
-The project uses open-source libraries; their respective licenses and notices apply.
-
-The project uses the open-source libraries listed in [Technologies and Tools](#technologies-and-tools). Refer to each dependency's own license and notices when distributing the application.
+SHIFA uses React, React DOM, React Router, Bootstrap, Bootstrap Icons, Vite, and Oxlint. See the package manifest and lockfile for the complete dependency list.
