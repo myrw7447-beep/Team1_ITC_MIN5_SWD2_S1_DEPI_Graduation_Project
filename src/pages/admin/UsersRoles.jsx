@@ -1,11 +1,7 @@
-import PageHeader from "../../components/PageHeader.jsx";
+import AdminTablePage from "./AdminTablePage.jsx";
 
 function UsersRoles() {
-  return (
-    <div>
-      <PageHeader title="المستخدمون والأدوار" subtitle="إدارة الحسابات والصلاحيات" />
-    </div>
-  );
+  return <AdminTablePage page="users" />;
 }
 
 export default UsersRoles;

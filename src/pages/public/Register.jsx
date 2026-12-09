@@ -43,6 +43,7 @@ function Register() {
         <label className="form-label fw-semibold">{t("register.name")}</label>
         <input
           className="form-control mb-3"
+          required
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
@@ -51,6 +52,7 @@ function Register() {
         <input
           type="email"
           className="form-control mb-3"
+          required
           placeholder="name@domain.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -60,6 +62,7 @@ function Register() {
         <input
           type="password"
           className="form-control mb-3"
+          required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
@@ -68,6 +71,7 @@ function Register() {
         <input
           type="password"
           className="form-control mb-3"
+          required
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />

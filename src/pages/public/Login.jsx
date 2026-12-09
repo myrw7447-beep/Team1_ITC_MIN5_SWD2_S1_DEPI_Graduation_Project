@@ -26,12 +26,12 @@ function Login() {
       setError(t("login.required"));
       return;
     }
-    login({ name: t("role." + role), email, role }, "mock-token");
+    login({ name: email.split("@")[0], email, role }, "mock-token");
     navigate("/" + role);
   };
 
   return (
-    <AuthLayout image={doctorImg} position="center top">
+    <AuthLayout image={doctorImg} position="center 30%">
       <h2 className="mb-1">{t("login.title")}</h2>
       <p className="text-secondary mb-4">{t("login.subtitle", { role: t("role." + role) })}</p>
 
@@ -40,6 +40,7 @@ function Login() {
         <input
           type="email"
           className="form-control mb-3"
+          required
           placeholder="name@domain.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -50,6 +51,7 @@ function Login() {
           <input
             type={showPassword ? "text" : "password"}
             className="form-control"
+            required
             placeholder={t("auth.passwordPlaceholder")}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
