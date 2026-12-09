@@ -126,7 +126,7 @@ Dependency versions below reflect the project lockfile.
 .
 ├── public/                 Static public assets
 ├── src/
-│   ├── assets/             Images and imported assets
+│   ├── assets/             Imported assets
 │   ├── components/         Shared interface components
 │   ├── context/            Session, language, and theme contexts
 │   ├── data/               Application data
