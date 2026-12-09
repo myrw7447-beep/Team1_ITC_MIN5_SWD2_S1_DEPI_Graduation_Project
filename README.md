@@ -1,14 +1,8 @@
 ﻿# SHIFA (شفا)
 
-<p align="center">
-  <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white">
-  <img alt="Vite 8" src="https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white">
-  <img alt="React Router 7" src="https://img.shields.io/badge/React_Router-7-ca4245?logo=reactrouter&logoColor=white">
-  <img alt="Bootstrap 5" src="https://img.shields.io/badge/Bootstrap-5-7952b3?logo=bootstrap&logoColor=white">
-  <img alt="JavaScript ES Modules" src="https://img.shields.io/badge/JavaScript-ES_Modules-f7df1e?logo=javascript&logoColor=222">
-</p>
+<p align="center"><kbd><strong>React 19.3.1</strong></kbd> · <kbd><strong>Vite 8.3.8</strong></kbd> · <kbd><strong>React Router 7.18.6</strong></kbd> · <kbd><strong>Bootstrap 5.3.9</strong></kbd> · <kbd><strong>Bootstrap Icons 1.13.2</strong></kbd></p>
 
-**A role-based healthcare portal connecting patients, doctors, and administrators in one clear digital experience.**
+<p align="center"><strong>A role-based healthcare portal connecting patients, doctors, and administrators in one clear digital experience.</strong></p>
 
 ## Table of Contents
 
@@ -19,7 +13,6 @@
 - [Key Features](#key-features)
 - [User Roles](#user-roles)
 - [Technologies and Tools](#technologies-and-tools)
-- [System Architecture](#system-architecture)
 - [Project Structure](#project-structure)
 - [Application Workflow](#application-workflow)
 - [Installation and Setup](#installation-and-setup)
@@ -126,36 +119,6 @@ Dependency versions below reflect the project lockfile.
 | Linting | Oxlint | 1.94.0 | JavaScript and JSX linting |
 | Language | JavaScript with ES modules | — | Application source |
 | Typography | Google Fonts: Cairo | — | Arabic and interface text |
-
-## System Architecture
-
-SHIFA is structured as a React single-page application. The entry point mounts the application inside shared language, theme, and session contexts. React Router composes the public pages and role-specific route groups. A shared dashboard layout and reusable components provide common navigation and page structure.
-
-~~~mermaid
-flowchart TD
-    Browser[Browser]
-    Entry[index.html and src/main.jsx]
-    Contexts[Language, theme, and session contexts]
-    App[App route composition]
-    Public[Public pages]
-    Patient[Patient routes]
-    Doctor[Doctor routes]
-    Admin[Admin routes]
-    Layout[Shared dashboard layout]
-    Components[Reusable components]
-    Pages[Role-specific page content]
-
-    Browser --> Entry --> Contexts --> App
-    App --> Public
-    App --> Patient
-    App --> Doctor
-    App --> Admin
-    Patient --> Layout
-    Doctor --> Layout
-    Admin --> Layout
-    Layout --> Components
-    Layout --> Pages
-~~~
 
 ## Project Structure
 
