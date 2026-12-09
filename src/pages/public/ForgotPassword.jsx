@@ -28,6 +28,7 @@ function ForgotPassword() {
           <input
             type="email"
             className="form-control mb-3"
+            required
             placeholder="name@domain.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}

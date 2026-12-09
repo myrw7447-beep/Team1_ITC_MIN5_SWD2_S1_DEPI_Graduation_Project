@@ -1,11 +1,7 @@
-import PageHeader from "../../components/PageHeader.jsx";
+import AdminTablePage from "./AdminTablePage.jsx";
 
 function Patients() {
-  return (
-    <div>
-      <PageHeader title="المرضى" subtitle="كل المرضى المتصلين بالمنصة" />
-    </div>
-  );
+  return <AdminTablePage page="patients" />;
 }
 
 export default Patients;

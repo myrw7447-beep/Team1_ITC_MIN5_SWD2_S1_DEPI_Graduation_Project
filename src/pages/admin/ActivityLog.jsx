@@ -1,11 +1,7 @@
-import PageHeader from "../../components/PageHeader.jsx";
+import AdminTablePage from "./AdminTablePage.jsx";
 
 function ActivityLog() {
-  return (
-    <div>
-      <PageHeader title="سجل النشاط" subtitle="من فتح ماذا ومتى" />
-    </div>
-  );
+  return <AdminTablePage page="activity" />;
 }
 
 export default ActivityLog;
