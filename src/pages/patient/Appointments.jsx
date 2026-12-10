@@ -1,7 +1,11 @@
-import { useState, useEffect } from "react";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import "../../styles/patient-pages.css";
+import { useState, useEffect } from 'react'
+
+
+
+import "../../styles/patient/Appointments.css";
 
 const STORAGE_KEY = 'shifa_patient_appointments'
 
@@ -73,6 +77,8 @@ function Appointments() {
   const { lang, dir } = useLanguage();
   const { theme } = useTheme();
   const isArabic = lang === "ar";
+
+
   const [appointments, setAppointments] = useState(getSavedAppointments)
 
   const [showModal, setShowModal] = useState(false)
@@ -205,7 +211,7 @@ function Appointments() {
       }
 
   return (
-    <div className="patient-page appointments-page" dir={dir} data-bs-theme={theme}>
+    <div className="appointments-page" dir={dir} data-bs-theme={theme}>
 
       {/* Page Header */}
 
@@ -290,7 +296,7 @@ function Appointments() {
               <h3>{appointment.doctor}</h3>
 
               <p className="appointment-specialty">
-                <i className="bi bi-person-badge" aria-hidden="true" />
+                <i className="bi bi-person-heart" aria-hidden="true" />
 
                 {isArabic
                   ? specialtiesArabic[appointment.specialty]
@@ -358,7 +364,7 @@ function Appointments() {
                     openConfirmation('delete', appointment.id)
                   }
                 >
-                  <i className="bi bi-trash3" aria-hidden="true" />
+                  <i className="bi bi-trash" aria-hidden="true" />
                   {isArabic ? 'حذف الموعد' : 'Delete'}
                 </button>
 
@@ -383,7 +389,7 @@ function Appointments() {
 
           <div
             className="appointment-modal"
-            dir={isArabic ? 'rtl' : 'ltr'}
+            dir={dir} data-bs-theme={theme}
             onClick={(event) => event.stopPropagation()}
           >
 
@@ -573,7 +579,7 @@ function Appointments() {
 
           <div
             className="appointment-confirm-modal"
-            dir={isArabic ? 'rtl' : 'ltr'}
+            dir={dir} data-bs-theme={theme}
             onClick={(event) => event.stopPropagation()}
           >
 

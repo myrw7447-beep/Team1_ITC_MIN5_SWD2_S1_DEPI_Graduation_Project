@@ -1,12 +1,17 @@
-import { useState } from "react";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import "../../styles/patient-pages.css";
+import { useState } from 'react'
+
+
+import "../../styles/patient/LabResults.css";
 
 function LabResults() {
   const { lang, dir } = useLanguage();
   const { theme } = useTheme();
   const isArabic = lang === "ar";
+
+
   const [searchTerm, setSearchTerm] = useState('')
 
   const labTests = [
@@ -85,7 +90,7 @@ function LabResults() {
   ).length
 
   return (
-    <div className="patient-page lab-results-page" dir={dir} data-bs-theme={theme}>
+    <div className="lab-results-page" dir={dir} data-bs-theme={theme}>
 
       <section className="lab-results-heading">
         <div>
@@ -101,7 +106,7 @@ function LabResults() {
         </div>
 
         <div className="lab-heading-icon">
-          <i className="bi bi-beaker" aria-hidden="true" />
+          <i className="bi bi-eyedropper" aria-hidden="true" />
         </div>
       </section>
 
@@ -186,7 +191,7 @@ function LabResults() {
                 <div className="lab-card-content">
 
                   <div className="lab-test-icon">
-                    <i className="bi bi-beaker" aria-hidden="true" />
+                    <i className="bi bi-eyedropper" aria-hidden="true" />
                   </div>
 
                   <div className="lab-test-details">

@@ -1,15 +1,19 @@
-import { useState, useEffect } from "react";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import "../../styles/patient-pages.css";
+import { useState, useEffect } from 'react'
 
-function PatientHome() {
+
+import "../../styles/patient/PatientHome.css";
+
+function Dashboard() {
   const { lang, dir } = useLanguage();
   const { theme } = useTheme();
   const isArabic = lang === "ar";
   const [appointmentsCount, setAppointmentsCount] = useState(0)
   const [labResultsCount, setLabResultsCount] = useState(0)
   const [medicationsCount, setMedicationsCount] = useState(0)
+
 
 
   useEffect(() => {
@@ -46,7 +50,7 @@ function PatientHome() {
   }, [])
 
   return (
-    <div className="patient-page patient-home" dir={dir} data-bs-theme={theme}>
+    <div className="dashboard-page" dir={dir} data-bs-theme={theme}>
 
       {/* Welcome */}
 
@@ -101,7 +105,7 @@ function PatientHome() {
         <div className="stat-card glass-card">
 
           <div className="stat-icon">
-            <i className="bi bi-beaker" aria-hidden="true" />
+            <i className="bi bi-eyedropper" aria-hidden="true" />
           </div>
 
           <h3>
@@ -121,7 +125,7 @@ function PatientHome() {
         <div className="stat-card glass-card">
 
           <div className="stat-icon">
-            <i className="bi bi-capsule" aria-hidden="true" />
+            <i className="bi bi-capsule-pill" aria-hidden="true" />
           </div>
 
           <h3>
@@ -198,4 +202,4 @@ function PatientHome() {
   )
 }
 
-export default PatientHome
+export default Dashboard

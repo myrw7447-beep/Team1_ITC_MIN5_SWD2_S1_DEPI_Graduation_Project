@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import "../../styles/patient-pages.css";
+import {  useEffect, useState  } from 'react'
+import "../../styles/patient/Medications.css";
 
 const STORAGE_KEY = 'shifa_patient_medications'
 
@@ -54,6 +55,8 @@ function Medications() {
   const { lang, dir } = useLanguage();
   const { theme } = useTheme();
   const isArabic = lang === "ar";
+
+
   const [medications, setMedications] = useState(getSavedMedications)
   const [showModal, setShowModal] = useState(false)
 
@@ -151,14 +154,14 @@ function Medications() {
   }
 
   return (
-    <div className="patient-page medications-page" dir={dir} data-bs-theme={theme}>
+    <div className="medications-page" dir={dir} data-bs-theme={theme}>
 
       {/* Page Header */}
 
       <div className="medications-header">
         <div>
           <h2>
-            <i className="bi bi-capsule-pill" aria-hidden="true" />
+            <i className="bi bi-capsule" aria-hidden="true" />
             {isArabic ? ' الأدوية الخاصة بي' : ' My Medications'}
           </h2>
 
@@ -183,7 +186,7 @@ function Medications() {
       <div className="medications-summary">
 
         <div className="med-summary-card">
-          <i className="bi bi-capsule" aria-hidden="true" />
+          <i className="bi bi-capsule-pill" aria-hidden="true" />
           <div>
             <h3>{medications.length}</h3>
             <p>{isArabic ? 'إجمالي الأدوية' : 'Total Medications'}</p>
@@ -214,7 +217,7 @@ function Medications() {
 
         {medications.length === 0 ? (
           <div className="medications-empty">
-            <i className="bi bi-capsule-pill" aria-hidden="true" />
+            <i className="bi bi-capsule" aria-hidden="true" />
 
             <h3>
               {isArabic ? 'لا توجد أدوية حاليًا' : 'No medications yet'}
@@ -233,7 +236,7 @@ function Medications() {
               <div className="medication-card-top">
 
                 <div className="medication-icon">
-                  <i className="bi bi-capsule-pill" aria-hidden="true" />
+                  <i className="bi bi-capsule" aria-hidden="true" />
                 </div>
 
                 <div className="medication-title">
