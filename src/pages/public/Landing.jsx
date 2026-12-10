@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Logo from "../../components/Logo.jsx";
 import ToggleButtons from "../../components/ToggleButtons.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import teamImg from "../../assets/team.jpg";
+import teamImg from "../../assets/images/public/team.jpg";
 
 const features = [
   { id: "f1", icon: "bi-calendar3" },
