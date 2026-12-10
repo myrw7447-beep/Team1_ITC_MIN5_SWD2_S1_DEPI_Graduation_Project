@@ -4,7 +4,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
-import "./Login.css";
+import "../../styles/public/Login.css";
 
 const roles = ["patient", "doctor", "admin"];
 

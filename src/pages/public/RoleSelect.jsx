@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import teamImage from "../../assets/images/public/team.jpg";
-import "./RoleSelect.css";
+import "../../styles/public/RoleSelect.css";
 
 const roles = [
   { key: "patient", icon: "bi-person-fill", iconClass: "patient-icon" },
