@@ -4,7 +4,7 @@ import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
 import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
-import "./Register.css";
+import "../../styles/public/Register.css";
 
 function Register() {
   const { login } = useAuth();
