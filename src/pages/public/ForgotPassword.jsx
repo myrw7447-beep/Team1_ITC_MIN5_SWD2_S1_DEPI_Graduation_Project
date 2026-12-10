@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import AuthLayout from "../../components/AuthLayout.jsx";
-import doctorImg from "../../assets/doctor-hero.jpg";
+import doctorImg from "../../assets/images/auth/doctor-hero.jpg";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 
 function ForgotPassword() {

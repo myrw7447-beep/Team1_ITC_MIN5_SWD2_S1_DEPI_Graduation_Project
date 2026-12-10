@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import doctorImage from "../../assets/doctor-patient.jpg";
+import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
 import "./Login.css";
 
 const roles = ["patient", "doctor", "admin"];

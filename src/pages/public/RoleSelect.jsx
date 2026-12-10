@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import teamImage from "../../assets/team.jpg";
+import teamImage from "../../assets/images/public/team.jpg";
 import "./RoleSelect.css";
 
 const roles = [

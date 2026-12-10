@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import doctorImage from "../../assets/doctor-patient.jpg";
+import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
 import "./Register.css";
 
 function Register() {
