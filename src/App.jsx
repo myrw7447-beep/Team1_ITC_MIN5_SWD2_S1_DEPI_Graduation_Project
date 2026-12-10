@@ -10,7 +10,11 @@ import { patientRoutes } from "./routes/patientRoutes.jsx";
 import { doctorRoutes } from "./routes/doctorRoutes.jsx";
 import { adminRoutes } from "./routes/adminRoutes.jsx";
 
-const roleRoutes = { patient: patientRoutes, doctor: doctorRoutes, admin: adminRoutes };
+const roleRoutes = {
+  patient: patientRoutes,
+  doctor: doctorRoutes,
+  admin: adminRoutes,
+};
 
 function App() {
   return (
@@ -20,6 +24,7 @@ function App() {
       <Route path="/login/:role" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
+
       {Object.keys(roleRoutes).map((role) => (
         <Route
           key={role}
@@ -35,6 +40,7 @@ function App() {
           ))}
         </Route>
       ))}
+
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

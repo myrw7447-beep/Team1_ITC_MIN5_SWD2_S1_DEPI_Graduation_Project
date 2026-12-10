@@ -1,0 +1,223 @@
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #fff8f7;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  background-color: #fff;
+  direction: ltr;
+}
+
+/* Image Section */
+
+.login-image {
+  flex: 0 0 45%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-image img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: none;
+}
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(75, 0, 10, 0.8),
+    transparent 65%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  color: white;
+}
+
+.image-overlay h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.image-overlay p {
+  font-size: 17px;
+}
+
+/* Form Section */
+
+.login-content {
+  width: 55%;
+  padding: 30px 55px;
+  display: flex;
+  flex-direction: column;
+  /* direction: inherit; */
+}
+
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #8b1020;
+  font-size: 28px;
+}
+
+.logo span {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.language-btn {
+  background: white;
+  border: 1px solid #ead6d6;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  color: #8b1020;
+}
+
+.login-form-container {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+.login-form-container h1 {
+  color: #75101a;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 35px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  color: #4d2529;
+  font-weight: bold;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #eadada;
+  border-radius: 25px;
+  outline: none;
+  font-size: 14px;
+  background-color: #fff;
+  color: #333;
+}
+
+.input-group input:focus {
+  border-color: #991b2b;
+}
+
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin: 25px 0;
+  gap: 10px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.form-options a {
+  color: #991b2b;
+  text-decoration: none;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: #8b1020;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #650b17;
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 25px;
+  color: #777;
+  font-size: 14px;
+}
+
+.register-text span {
+  color: #991b2b;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .login-page {
+    flex-direction: column;
+  }
+
+  .login-image {
+    width: 100%;
+    min-height: 300px;
+  }
+
+  .login-content {
+    width: 100%;
+    padding: 25px;
+    min-height: 600px;
+  }
+
+  .login-form-container {
+    padding: 35px 0;
+  }
+
+  .login-form-container h1 {
+    font-size: 26px;
+  }
+}
