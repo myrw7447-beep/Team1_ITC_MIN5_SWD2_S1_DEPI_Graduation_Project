@@ -1,27 +1,39 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import AuthLayout from "../../components/AuthLayout.jsx";
-import doctorImg from "../../assets/doctor-hero.jpg";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import { useTheme } from "../../context/ThemeContext.jsx";
+import doctorImage from "../../assets/doctor-patient.jpg";
+import "./Login.css";
 
 const roles = ["patient", "doctor", "admin"];
 
 function Login() {
   const { role } = useParams();
   const { login } = useAuth();
-  const { t } = useLanguage();
+  const { lang, toggleLang, t } = useLanguage();
+  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const isArabic = lang === "ar";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  if (!roles.includes(role)) return <Navigate to="/roles" />;
+  if (!roles.includes(role)) return <Navigate to="/roles" replace />;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleLanguageChange = () => {
+    setIsLoading(true);
+    setTimeout(() => {
+      toggleLang();
+      setIsLoading(false);
+    }, 800);
+  };
+
+  const handleLogin = (event) => {
+    event.preventDefault();
     if (!email || !password) {
       setError(t("login.required"));
       return;
@@ -31,60 +43,73 @@ function Login() {
   };
 
   return (
-    <AuthLayout image={doctorImg} position="center 30%">
-      <h2 className="mb-1">{t("login.title")}</h2>
-      <p className="text-secondary mb-4">{t("login.subtitle", { role: t("role." + role) })}</p>
-
-      <form onSubmit={handleSubmit}>
-        <label className="form-label fw-semibold">{t("auth.email")}</label>
-        <input
-          type="email"
-          className="form-control mb-3"
-          required
-          placeholder="name@domain.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-
-        <label className="form-label fw-semibold">{t("auth.password")}</label>
-        <div className="position-relative mb-3">
-          <input
-            type={showPassword ? "text" : "password"}
-            className="form-control"
-            required
-            placeholder={t("auth.passwordPlaceholder")}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <button
-            type="button"
-            className="btn border-0 position-absolute top-50 translate-middle-y"
-            style={{ insetInlineEnd: 4 }}
-            onClick={() => setShowPassword(!showPassword)}
-          >
-            <i className={showPassword ? "bi bi-eye-slash" : "bi bi-eye"}></i>
-          </button>
+    <div className={`login-page ${isArabic ? "arabic" : "english"}`}>
+      <div className="login-image">
+        <img src={doctorImage} alt="Doctor and patient" />
+        <div className="image-overlay" dir={isArabic ? "rtl" : "ltr"}>
+          <h2>{isArabic ? "صحتك في أيد أمينة" : "Your Health, Our Priority"}</h2>
+          <p>{isArabic ? "سجلك الصحي في مكان واحد" : "Your health records in one place"}</p>
         </div>
+      </div>
 
-        <div className="d-flex justify-content-between mb-3">
-          <label>
-            <input type="checkbox" className="form-check-input me-2" />
-            {t("login.remember")}
-          </label>
-          <Link to="/forgot-password">{t("login.forgot")}</Link>
+      <div className="login-content" dir={isArabic ? "rtl" : "ltr"}>
+        <header className="login-header">
+          <h2 className="logo">شفا <span>SHIFA</span></h2>
+          <div className="auth-controls">
+            <button className="language-btn" type="button" onClick={toggleTheme} aria-label={isArabic ? "تغيير المظهر" : "Toggle theme"}>
+              <i className={`bi ${theme === "light" ? "bi-moon" : "bi-sun"}`} aria-hidden="true" />
+            </button>
+            <button className="language-btn" type="button" onClick={handleLanguageChange} disabled={isLoading}>
+              {isArabic ? "English" : "العربية"}
+            </button>
+          </div>
+        </header>
+
+        <div className="login-form-container">
+          <h1>{isArabic ? "أهلاً بعودتك!" : "Welcome Back!"}</h1>
+          <p className="subtitle">{t("login.subtitle", { role: t("role." + role) })}</p>
+
+          <form onSubmit={handleLogin}>
+            <div className="input-group">
+              <label htmlFor="login-email">{t("auth.email")}</label>
+              <input id="login-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder={isArabic ? "أدخل بريدك الإلكتروني" : "Enter your email"} required />
+            </div>
+
+            <div className="input-group">
+              <label htmlFor="login-password">{t("auth.password")}</label>
+              <div className="password-wrapper">
+                <input id="login-password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={t("auth.passwordPlaceholder")} required />
+                <button type="button" className="toggle-password" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? (isArabic ? "إخفاء" : "Hide") : (isArabic ? "إظهار" : "Show")}
+                </button>
+              </div>
+            </div>
+
+            <div className="form-options">
+              <label className="remember"><input type="checkbox" />{t("login.remember")}</label>
+              <Link to="/forgot-password">{t("login.forgot")}</Link>
+            </div>
+
+            {error && <div className="login-error-message" role="alert">{error}</div>}
+            <button type="submit" className="login-btn">{t("login.submit")}</button>
+          </form>
+
+          {role === "patient" && (
+            <p className="register-text">
+              {t("login.noAccount")} <Link to="/register">{t("login.register")}</Link>
+            </p>
+          )}
         </div>
+      </div>
 
-        {error && <div className="alert alert-danger py-2">{error}</div>}
-
-        <button type="submit" className="btn btn-primary w-100 py-2">{t("login.submit")}</button>
-      </form>
-
-      {role === "patient" && (
-        <p className="text-center text-secondary mt-4 mb-0">
-          {t("login.noAccount")} <Link to="/register">{t("login.register")}</Link>
-        </p>
+      {isLoading && (
+        <div className="language-loading" dir="ltr">
+          <h2 className="loading-logo">شفا <span>SHIFA</span></h2>
+          <div className="loading-spinner"></div>
+          <p>{isArabic ? "جارٍ تغيير اللغة..." : "Changing language..."}</p>
+        </div>
       )}
-    </AuthLayout>
+    </div>
   );
 }
 
