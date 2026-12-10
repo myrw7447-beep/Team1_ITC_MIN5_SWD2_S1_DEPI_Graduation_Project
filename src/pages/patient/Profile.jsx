@@ -1,26 +1,30 @@
-import { useRef, useState } from "react";
+import { useAuth } from "../../context/AuthContext.jsx";
+
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
-import { useAuth } from "../../context/AuthContext.jsx";
-import "../../styles/patient-pages.css";
+import { useState, useRef } from 'react'
+
+
+import "../../styles/patient/Profile.css";
 
 function Profile() {
   const { lang, dir } = useLanguage();
   const { theme } = useTheme();
-  const { user, login } = useAuth();
   const isArabic = lang === "ar";
+  const { user, login } = useAuth();
+
   const fileInputRef = useRef(null)
 
   const [isEditing, setIsEditing] = useState(false)
 
-  const [patient, setPatient] = useState(() => ({
+  const [patient, setPatient] = useState({
     name: user?.name || "",
     email: user?.email || "",
     phone: user?.phone || "",
     birthDate: user?.birthDate || "",
-    gender: user?.gender || "male",
+    gender: user?.gender || 'male',
     image: user?.image || "",
-  }))
+  })
 
   const [editedPatient, setEditedPatient] = useState(patient)
 
@@ -76,31 +80,31 @@ function Profile() {
     {
       name: 'name',
       label: isArabic ? 'الاسم بالكامل' : 'Full Name',
-      icon: "bi-person",
+      icon: 'bi-person',
       type: 'text',
     },
     {
       name: 'email',
       label: isArabic ? 'البريد الإلكتروني' : 'Email Address',
-      icon: "bi-envelope",
+      icon: 'bi-envelope',
       type: 'email',
     },
     {
       name: 'phone',
       label: isArabic ? 'رقم الهاتف' : 'Phone Number',
-      icon: "bi-telephone",
+      icon: 'bi-telephone',
       type: 'tel',
     },
     {
       name: 'birthDate',
       label: isArabic ? 'تاريخ الميلاد' : 'Date of Birth',
-      icon: "bi-calendar3",
+      icon: 'bi-calendar3',
       type: 'date',
     },
   ]
 
   return (
-    <div className="patient-page profile-page" dir={dir} data-bs-theme={theme}>
+    <div className="profile-page" dir={dir} data-bs-theme={theme}>
 
       <div className="profile-heading">
         <div>
@@ -189,7 +193,7 @@ function Profile() {
               <label>{field.label}</label>
 
               <div className="profile-input-wrapper">
-                <i className={"bi " + field.icon} aria-hidden="true" />
+                <i className={"bi " + (field.icon)} aria-hidden="true" />
 
                 <input
                   type={field.type}
