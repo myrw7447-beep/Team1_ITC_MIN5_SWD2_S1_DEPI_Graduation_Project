@@ -1,0 +1,536 @@
+{
+  "Register (patient)": {
+    "status": 201,
+    "body": {
+      "status": "success",
+      "data": {
+        "token": "<jwt-token>",
+        "user": {
+          "name": "Sara Mohamed",
+          "email": "sara.new@ehr.demo",
+          "role": "patient",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:26.956Z",
+          "id": "6b1b4c1a76d7b9e292aa9467"
+        }
+      }
+    }
+  },
+  "Login (patient)": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "token": "<jwt-token>",
+        "user": {
+          "name": "Sara Mohamed",
+          "email": "patient@ehr.demo",
+          "role": "patient",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:20.471Z",
+          "id": "6b1b4c14e1183c00dbe1ab9a"
+        }
+      }
+    }
+  },
+  "Login (doctor)": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "token": "<jwt-token>",
+        "user": {
+          "name": "Dr. Ahmed Hassan",
+          "email": "doctor@ehr.demo",
+          "role": "doctor",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:20.326Z",
+          "id": "6b1b4c14e1183c00dbe1ab94"
+        }
+      }
+    }
+  },
+  "Login (admin)": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "token": "<jwt-token>",
+        "user": {
+          "name": "Admin Demo",
+          "email": "admin@ehr.demo",
+          "role": "admin",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:20.218Z",
+          "id": "6b1b4c14e1183c00dbe1ab8f"
+        }
+      }
+    }
+  },
+  "Login - wrong password (401)": {
+    "status": 401,
+    "body": {
+      "status": "fail",
+      "data": {
+        "message": "Email or password is incorrect"
+      }
+    }
+  },
+  "Me": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "user": {
+          "name": "Sara Mohamed",
+          "email": "patient@ehr.demo",
+          "role": "patient",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:20.471Z",
+          "id": "6b1b4c14e1183c00dbe1ab9a"
+        }
+      }
+    }
+  },
+  "My profile": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "patient": {
+          "user": "6b1b4c14e1183c00dbe1ab9a",
+          "dateOfBirth": "1994-05-12T00:00:00.000Z",
+          "gender": "female",
+          "bloodType": "O+",
+          "doctors": [
+            "6b1b4c14e1183c00dbe1ab94"
+          ],
+          "createdAt": "2026-12-11T01:04:20.602Z",
+          "updatedAt": "2026-12-11T01:04:20.602Z",
+          "id": "6b1b4c14e1183c00dbe1ab9e",
+          "name": "Sara Mohamed",
+          "email": "patient@ehr.demo",
+          "doctorsInfo": [
+            {
+              "id": "6b1b4c14e1183c00dbe1ab94",
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "My patients": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "results": 1,
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalPages": 1
+      },
+      "data": {
+        "patients": [
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "dateOfBirth": "1994-05-12T00:00:00.000Z",
+            "gender": "female",
+            "bloodType": "O+",
+            "doctors": [
+              "6b1b4c14e1183c00dbe1ab94"
+            ],
+            "createdAt": "2026-12-11T01:04:20.602Z",
+            "updatedAt": "2026-12-11T01:04:20.602Z",
+            "id": "6b1b4c14e1183c00dbe1ab9e",
+            "name": "Sara Mohamed",
+            "email": "patient@ehr.demo",
+            "doctorsInfo": [
+              {
+                "id": "6b1b4c14e1183c00dbe1ab94"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "My patients - search": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "results": 1,
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 1,
+        "totalPages": 1
+      },
+      "data": {
+        "patients": [
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "dateOfBirth": "1994-05-12T00:00:00.000Z",
+            "gender": "female",
+            "bloodType": "O+",
+            "doctors": [
+              "6b1b4c14e1183c00dbe1ab94"
+            ],
+            "createdAt": "2026-12-11T01:04:20.602Z",
+            "updatedAt": "2026-12-11T01:04:20.602Z",
+            "id": "6b1b4c14e1183c00dbe1ab9e",
+            "name": "Sara Mohamed",
+            "email": "patient@ehr.demo",
+            "doctorsInfo": [
+              {
+                "id": "6b1b4c14e1183c00dbe1ab94"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "Patient file": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "patient": {
+          "user": "6b1b4c14e1183c00dbe1ab9a",
+          "dateOfBirth": "1994-05-12T00:00:00.000Z",
+          "gender": "female",
+          "bloodType": "O+",
+          "doctors": [
+            "6b1b4c14e1183c00dbe1ab94"
+          ],
+          "createdAt": "2026-12-11T01:04:20.602Z",
+          "updatedAt": "2026-12-11T01:04:20.602Z",
+          "id": "6b1b4c14e1183c00dbe1ab9e",
+          "name": "Sara Mohamed",
+          "email": "patient@ehr.demo",
+          "doctorsInfo": [
+            {
+              "id": "6b1b4c14e1183c00dbe1ab94",
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Patient file - not my patient (403)": {
+    "status": 403,
+    "body": {
+      "status": "fail",
+      "data": {
+        "message": "You do not have access to this patient"
+      }
+    }
+  },
+  "List users": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "results": 2,
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 2,
+        "totalPages": 1
+      },
+      "data": {
+        "users": [
+          {
+            "name": "Dr. Mona Ali",
+            "email": "doctor2@ehr.demo",
+            "role": "doctor",
+            "isActive": true,
+            "createdAt": "2026-12-11T01:04:20.405Z",
+            "id": "6b1b4c14e1183c00dbe1ab98"
+          },
+          {
+            "name": "Dr. Ahmed Hassan",
+            "email": "doctor@ehr.demo",
+            "role": "doctor",
+            "isActive": true,
+            "createdAt": "2026-12-11T01:04:20.326Z",
+            "id": "6b1b4c14e1183c00dbe1ab94"
+          }
+        ]
+      }
+    }
+  },
+  "Create doctor": {
+    "status": 201,
+    "body": {
+      "status": "success",
+      "data": {
+        "user": {
+          "name": "Dr. Youssef Nabil",
+          "email": "youssef@ehr.demo",
+          "role": "doctor",
+          "isActive": true,
+          "createdAt": "2026-12-11T01:04:27.465Z",
+          "id": "6b1b4c1b76d7b9e292aa948d"
+        }
+      }
+    }
+  },
+  "Disable user": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "user": {
+          "name": "Dr. Youssef Nabil",
+          "email": "youssef@ehr.demo",
+          "role": "doctor",
+          "isActive": false,
+          "createdAt": "2026-12-11T01:04:27.465Z",
+          "id": "6b1b4c1b76d7b9e292aa948d"
+        }
+      }
+    }
+  },
+  "Set patient doctors": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "patient": {
+          "user": "6b1b4c14e1183c00dbe1ab9a",
+          "dateOfBirth": "1994-05-12T00:00:00.000Z",
+          "gender": "female",
+          "bloodType": "O+",
+          "doctors": [
+            "6b1b4c14e1183c00dbe1ab94"
+          ],
+          "createdAt": "2026-12-11T01:04:20.602Z",
+          "updatedAt": "2026-12-11T01:04:20.602Z",
+          "id": "6b1b4c14e1183c00dbe1ab9e",
+          "name": "Sara Mohamed",
+          "email": "patient@ehr.demo",
+          "doctorsInfo": [
+            {
+              "id": "6b1b4c14e1183c00dbe1ab94",
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "Audit logs": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "results": 7,
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 7,
+        "totalPages": 1
+      },
+      "data": {
+        "auditLogs": [
+          {
+            "user": "6b1b4c14e1183c00dbe1ab8f",
+            "action": "UPDATE",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.571Z",
+            "id": "6b1b4c1b76d7b9e292aa949c",
+            "userInfo": {
+              "name": "Admin Demo",
+              "email": "admin@ehr.demo",
+              "role": "admin"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab8f",
+            "action": "UPDATE",
+            "resource": "User",
+            "resourceId": "6b1b4c1b76d7b9e292aa948d",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.556Z",
+            "id": "6b1b4c1b76d7b9e292aa9494",
+            "userInfo": {
+              "name": "Admin Demo",
+              "email": "admin@ehr.demo",
+              "role": "admin"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab8f",
+            "action": "CREATE",
+            "resource": "User",
+            "resourceId": "6b1b4c1b76d7b9e292aa948d",
+            "ip": "127.0.0.1",
+            "statusCode": 201,
+            "createdAt": "2026-12-11T01:04:27.546Z",
+            "id": "6b1b4c1b76d7b9e292aa948f",
+            "userInfo": {
+              "name": "Admin Demo",
+              "email": "admin@ehr.demo",
+              "role": "admin"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab94",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1aba0",
+            "ip": "127.0.0.1",
+            "statusCode": 403,
+            "createdAt": "2026-12-11T01:04:27.449Z",
+            "id": "6b1b4c1b76d7b9e292aa9487",
+            "userInfo": {
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo",
+              "role": "doctor"
+            },
+            "patientInfo": {
+              "name": "Omar Khaled"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab94",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.442Z",
+            "id": "6b1b4c1b76d7b9e292aa9483",
+            "userInfo": {
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo",
+              "role": "doctor"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.403Z",
+            "id": "6b1b4c1b76d7b9e292aa9474",
+            "userInfo": {
+              "name": "Sara Mohamed",
+              "email": "patient@ehr.demo",
+              "role": "patient"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:26.952Z",
+            "id": "6b1b4c1a76d7b9e292aa9465",
+            "userInfo": {
+              "name": "Sara Mohamed",
+              "email": "patient@ehr.demo",
+              "role": "patient"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Audit logs - filtered": {
+    "status": 200,
+    "body": {
+      "status": "success",
+      "results": 3,
+      "pagination": {
+        "page": 1,
+        "limit": 10,
+        "total": 3,
+        "totalPages": 1
+      },
+      "data": {
+        "auditLogs": [
+          {
+            "user": "6b1b4c14e1183c00dbe1ab94",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.442Z",
+            "id": "6b1b4c1b76d7b9e292aa9483",
+            "userInfo": {
+              "name": "Dr. Ahmed Hassan",
+              "email": "doctor@ehr.demo",
+              "role": "doctor"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:27.403Z",
+            "id": "6b1b4c1b76d7b9e292aa9474",
+            "userInfo": {
+              "name": "Sara Mohamed",
+              "email": "patient@ehr.demo",
+              "role": "patient"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          },
+          {
+            "user": "6b1b4c14e1183c00dbe1ab9a",
+            "action": "READ",
+            "resource": "Patient",
+            "patient": "6b1b4c14e1183c00dbe1ab9e",
+            "ip": "127.0.0.1",
+            "statusCode": 200,
+            "createdAt": "2026-12-11T01:04:26.952Z",
+            "id": "6b1b4c1a76d7b9e292aa9465",
+            "userInfo": {
+              "name": "Sara Mohamed",
+              "email": "patient@ehr.demo",
+              "role": "patient"
+            },
+            "patientInfo": {
+              "name": "Sara Mohamed"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
