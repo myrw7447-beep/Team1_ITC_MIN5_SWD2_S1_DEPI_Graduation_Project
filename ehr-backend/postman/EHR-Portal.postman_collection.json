@@ -1,0 +1,2236 @@
+{
+  "info": {
+    "name": "EHR Patient Portal API",
+    "description": "Run \"Login (patient|doctor|admin)\" first - tokens are saved automatically. Responses follow jSend. Items tagged [Person N] are contract-only until that person implements them.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (patient)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sara Mohamed\",\n  \"email\": \"sara.new@ehr.demo\",\n  \"password\": \"Passw0rd1\",\n  \"dateOfBirth\": \"1994-05-12\",\n  \"gender\": \"female\",\n  \"bloodType\": \"O+\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sara Mohamed\",\n  \"email\": \"sara.new@ehr.demo\",\n  \"password\": \"Passw0rd1\",\n  \"dateOfBirth\": \"1994-05-12\",\n  \"gender\": \"female\",\n  \"bloodType\": \"O+\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"token\": \"<jwt-token>\",\n    \"user\": {\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"sara.new@ehr.demo\",\n      \"role\": \"patient\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:26.956Z\",\n      \"id\": \"6b1b4c1a76d7b9e292aa9467\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login (patient)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"patient@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"token\": \"<jwt-token>\",\n    \"user\": {\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"patient@ehr.demo\",\n      \"role\": \"patient\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:20.471Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab9a\"\n    }\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tokenPatient', pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (doctor)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"doctor@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"doctor@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"token\": \"<jwt-token>\",\n    \"user\": {\n      \"name\": \"Dr. Ahmed Hassan\",\n      \"email\": \"doctor@ehr.demo\",\n      \"role\": \"doctor\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:20.326Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab94\"\n    }\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tokenDoctor', pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login (admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@ehr.demo\",\n  \"password\": \"Demo@1234\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"token\": \"<jwt-token>\",\n    \"user\": {\n      \"name\": \"Admin Demo\",\n      \"email\": \"admin@ehr.demo\",\n      \"role\": \"admin\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:20.218Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab8f\"\n    }\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('tokenAdmin', pm.response.json().data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login - wrong password (401)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"patient@ehr.demo\",\n  \"password\": \"WrongPass1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "401 Unauthorized",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"patient@ehr.demo\",\n  \"password\": \"WrongPass1\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"fail\",\n  \"data\": {\n    \"message\": \"Email or password is incorrect\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "me"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenPatient}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"user\": {\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"patient@ehr.demo\",\n      \"role\": \"patient\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:20.471Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab9a\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/update-password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "update-password"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Demo@1234\",\n  \"newPassword\": \"NewPassw0rd1\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Patient (me)",
+      "item": [
+        {
+          "name": "My profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "profile"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/me/profile",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "me",
+                    "profile"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenPatient}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"patient\": {\n      \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n      \"dateOfBirth\": \"1994-05-12T00:00:00.000Z\",\n      \"gender\": \"female\",\n      \"bloodType\": \"O+\",\n      \"doctors\": [\n        \"6b1b4c14e1183c00dbe1ab94\"\n      ],\n      \"createdAt\": \"2026-12-11T01:04:20.602Z\",\n      \"updatedAt\": \"2026-12-11T01:04:20.602Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab9e\",\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"patient@ehr.demo\",\n      \"doctorsInfo\": [\n        {\n          \"id\": \"6b1b4c14e1183c00dbe1ab94\",\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\"\n        }\n      ]\n    }\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const j = pm.response.json().data; pm.collectionVariables.set('patientId', (j.patient || j.patients[0]).id); } catch (e) {}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My lab results  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/lab-results?page=1&limit=10&sort=-date",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "lab-results"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "sort",
+                  "value": "-date"
+                }
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My medications  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/medications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "medications"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My appointments  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/me/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "me",
+                "appointments"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPatient}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Doctor",
+      "item": [
+        {
+          "name": "My patients",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctor/patients?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctor",
+                "patients"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/doctor/patients?page=1&limit=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "patients"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenDoctor}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 1,\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 1,\n    \"totalPages\": 1\n  },\n  \"data\": {\n    \"patients\": [\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"dateOfBirth\": \"1994-05-12T00:00:00.000Z\",\n        \"gender\": \"female\",\n        \"bloodType\": \"O+\",\n        \"doctors\": [\n          \"6b1b4c14e1183c00dbe1ab94\"\n        ],\n        \"createdAt\": \"2026-12-11T01:04:20.602Z\",\n        \"updatedAt\": \"2026-12-11T01:04:20.602Z\",\n        \"id\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"name\": \"Sara Mohamed\",\n        \"email\": \"patient@ehr.demo\",\n        \"doctorsInfo\": [\n          {\n            \"id\": \"6b1b4c14e1183c00dbe1ab94\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "try { const j = pm.response.json().data; pm.collectionVariables.set('patientId', (j.patient || j.patients[0]).id); } catch (e) {}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "My patients - search",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/doctor/patients?search=sara",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctor",
+                "patients"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "sara"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/doctor/patients?search=sara",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "doctor",
+                    "patients"
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "sara"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenDoctor}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 1,\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 1,\n    \"totalPages\": 1\n  },\n  \"data\": {\n    \"patients\": [\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"dateOfBirth\": \"1994-05-12T00:00:00.000Z\",\n        \"gender\": \"female\",\n        \"bloodType\": \"O+\",\n        \"doctors\": [\n          \"6b1b4c14e1183c00dbe1ab94\"\n        ],\n        \"createdAt\": \"2026-12-11T01:04:20.602Z\",\n        \"updatedAt\": \"2026-12-11T01:04:20.602Z\",\n        \"id\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"name\": \"Sara Mohamed\",\n        \"email\": \"patient@ehr.demo\",\n        \"doctorsInfo\": [\n          {\n            \"id\": \"6b1b4c14e1183c00dbe1ab94\"\n          }\n        ]\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient file",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/patients/{{patientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients",
+                    "{{patientId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenDoctor}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"patient\": {\n      \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n      \"dateOfBirth\": \"1994-05-12T00:00:00.000Z\",\n      \"gender\": \"female\",\n      \"bloodType\": \"O+\",\n      \"doctors\": [\n        \"6b1b4c14e1183c00dbe1ab94\"\n      ],\n      \"createdAt\": \"2026-12-11T01:04:20.602Z\",\n      \"updatedAt\": \"2026-12-11T01:04:20.602Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab9e\",\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"patient@ehr.demo\",\n      \"doctorsInfo\": [\n        {\n          \"id\": \"6b1b4c14e1183c00dbe1ab94\",\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\"\n        }\n      ]\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient file - not my patient (403)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{otherPatientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{otherPatientId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "403 Forbidden",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/patients/{{otherPatientId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "patients",
+                    "{{otherPatientId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenDoctor}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"fail\",\n  \"data\": {\n    \"message\": \"You do not have access to this patient\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Patient lab results  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/lab-results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "lab-results"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add lab result  [Person 2]",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/lab-results",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "lab-results"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"testName\": \"Hemoglobin\",\n  \"value\": 9.8,\n  \"unit\": \"g/dL\",\n  \"referenceMin\": 12,\n  \"referenceMax\": 16,\n  \"date\": \"2026-11-20T09:30:00.000Z\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patient medications  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/medications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "medications"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Prescribe medication  [Person 2]",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/medications",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "medications"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ferrous sulfate\",\n  \"dose\": \"325 mg\",\n  \"frequency\": \"twice daily\",\n  \"startDate\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update / stop medication  [Person 2]",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/medications/{{medicationId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "medications",
+                "{{medicationId}}"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Patient notes  [Person 2]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "notes"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add note  [Person 2]",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/notes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "notes"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"text\": \"Patient reports fatigue. Recheck CBC in 2 weeks.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Book appointment  [Person 2]",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "appointments"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-20T10:00:00.000Z\",\n  \"reason\": \"Follow-up\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update / cancel appointment  [Person 2]",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/patients/{{patientId}}/appointments/{{appointmentId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "{{patientId}}",
+                "appointments",
+                "{{appointmentId}}"
+              ]
+            },
+            "description": "Implemented by Person 2. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelled\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List users",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users?page=1&limit=10&role=doctor",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "role",
+                  "value": "doctor"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users?page=1&limit=10&role=doctor",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "role",
+                      "value": "doctor"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 2,\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 2,\n    \"totalPages\": 1\n  },\n  \"data\": {\n    \"users\": [\n      {\n        \"name\": \"Dr. Mona Ali\",\n        \"email\": \"doctor2@ehr.demo\",\n        \"role\": \"doctor\",\n        \"isActive\": true,\n        \"createdAt\": \"2026-12-11T01:04:20.405Z\",\n        \"id\": \"6b1b4c14e1183c00dbe1ab98\"\n      },\n      {\n        \"name\": \"Dr. Ahmed Hassan\",\n        \"email\": \"doctor@ehr.demo\",\n        \"role\": \"doctor\",\n        \"isActive\": true,\n        \"createdAt\": \"2026-12-11T01:04:20.326Z\",\n        \"id\": \"6b1b4c14e1183c00dbe1ab94\"\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create doctor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Youssef Nabil\",\n  \"email\": \"youssef@ehr.demo\",\n  \"password\": \"Passw0rd1\",\n  \"role\": \"doctor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Dr. Youssef Nabil\",\n  \"email\": \"youssef@ehr.demo\",\n  \"password\": \"Passw0rd1\",\n  \"role\": \"doctor\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"user\": {\n      \"name\": \"Dr. Youssef Nabil\",\n      \"email\": \"youssef@ehr.demo\",\n      \"role\": \"doctor\",\n      \"isActive\": true,\n      \"createdAt\": \"2026-12-11T01:04:27.465Z\",\n      \"id\": \"6b1b4c1b76d7b9e292aa948d\"\n    }\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('userId', pm.response.json().data.user.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Disable user",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/{{userId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users",
+                "{{userId}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isActive\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/users/{{userId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "users",
+                    "{{userId}}"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isActive\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"user\": {\n      \"name\": \"Dr. Youssef Nabil\",\n      \"email\": \"youssef@ehr.demo\",\n      \"role\": \"doctor\",\n      \"isActive\": false,\n      \"createdAt\": \"2026-12-11T01:04:27.465Z\",\n      \"id\": \"6b1b4c1b76d7b9e292aa948d\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Set patient doctors",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/patients/{{patientId}}/doctors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "patients",
+                "{{patientId}}",
+                "doctors"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctors\": [\n    \"{{doctorId}}\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/patients/{{patientId}}/doctors",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "patients",
+                    "{{patientId}}",
+                    "doctors"
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"doctors\": [\n    \"{{doctorId}}\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"data\": {\n    \"patient\": {\n      \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n      \"dateOfBirth\": \"1994-05-12T00:00:00.000Z\",\n      \"gender\": \"female\",\n      \"bloodType\": \"O+\",\n      \"doctors\": [\n        \"6b1b4c14e1183c00dbe1ab94\"\n      ],\n      \"createdAt\": \"2026-12-11T01:04:20.602Z\",\n      \"updatedAt\": \"2026-12-11T01:04:20.602Z\",\n      \"id\": \"6b1b4c14e1183c00dbe1ab9e\",\n      \"name\": \"Sara Mohamed\",\n      \"email\": \"patient@ehr.demo\",\n      \"doctorsInfo\": [\n        {\n          \"id\": \"6b1b4c14e1183c00dbe1ab94\",\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\"\n        }\n      ]\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Audit logs",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/audit-logs?page=1&limit=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/audit-logs?page=1&limit=10",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "audit-logs"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "10"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 7,\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 7,\n    \"totalPages\": 1\n  },\n  \"data\": {\n    \"auditLogs\": [\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab8f\",\n        \"action\": \"UPDATE\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.571Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa949c\",\n        \"userInfo\": {\n          \"name\": \"Admin Demo\",\n          \"email\": \"admin@ehr.demo\",\n          \"role\": \"admin\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab8f\",\n        \"action\": \"UPDATE\",\n        \"resource\": \"User\",\n        \"resourceId\": \"6b1b4c1b76d7b9e292aa948d\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.556Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9494\",\n        \"userInfo\": {\n          \"name\": \"Admin Demo\",\n          \"email\": \"admin@ehr.demo\",\n          \"role\": \"admin\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab8f\",\n        \"action\": \"CREATE\",\n        \"resource\": \"User\",\n        \"resourceId\": \"6b1b4c1b76d7b9e292aa948d\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 201,\n        \"createdAt\": \"2026-12-11T01:04:27.546Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa948f\",\n        \"userInfo\": {\n          \"name\": \"Admin Demo\",\n          \"email\": \"admin@ehr.demo\",\n          \"role\": \"admin\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab94\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1aba0\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 403,\n        \"createdAt\": \"2026-12-11T01:04:27.449Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9487\",\n        \"userInfo\": {\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\",\n          \"role\": \"doctor\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Omar Khaled\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab94\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.442Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9483\",\n        \"userInfo\": {\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\",\n          \"role\": \"doctor\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.403Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9474\",\n        \"userInfo\": {\n          \"name\": \"Sara Mohamed\",\n          \"email\": \"patient@ehr.demo\",\n          \"role\": \"patient\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:26.952Z\",\n        \"id\": \"6b1b4c1a76d7b9e292aa9465\",\n        \"userInfo\": {\n          \"name\": \"Sara Mohamed\",\n          \"email\": \"patient@ehr.demo\",\n          \"role\": \"patient\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      }\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Audit logs - filtered",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/audit-logs?patient={{patientId}}&action=READ&from=2026-01-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "audit-logs"
+              ],
+              "query": [
+                {
+                  "key": "patient",
+                  "value": "{{patientId}}"
+                },
+                {
+                  "key": "action",
+                  "value": "READ"
+                },
+                {
+                  "key": "from",
+                  "value": "2026-01-01"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/admin/audit-logs?patient={{patientId}}&action=READ&from=2026-01-01",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "admin",
+                    "audit-logs"
+                  ],
+                  "query": [
+                    {
+                      "key": "patient",
+                      "value": "{{patientId}}"
+                    },
+                    {
+                      "key": "action",
+                      "value": "READ"
+                    },
+                    {
+                      "key": "from",
+                      "value": "2026-01-01"
+                    }
+                  ]
+                },
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenAdmin}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"status\": \"success\",\n  \"results\": 3,\n  \"pagination\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"total\": 3,\n    \"totalPages\": 1\n  },\n  \"data\": {\n    \"auditLogs\": [\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab94\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.442Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9483\",\n        \"userInfo\": {\n          \"name\": \"Dr. Ahmed Hassan\",\n          \"email\": \"doctor@ehr.demo\",\n          \"role\": \"doctor\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:27.403Z\",\n        \"id\": \"6b1b4c1b76d7b9e292aa9474\",\n        \"userInfo\": {\n          \"name\": \"Sara Mohamed\",\n          \"email\": \"patient@ehr.demo\",\n          \"role\": \"patient\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      },\n      {\n        \"user\": \"6b1b4c14e1183c00dbe1ab9a\",\n        \"action\": \"READ\",\n        \"resource\": \"Patient\",\n        \"patient\": \"6b1b4c14e1183c00dbe1ab9e\",\n        \"ip\": \"127.0.0.1\",\n        \"statusCode\": 200,\n        \"createdAt\": \"2026-12-11T01:04:26.952Z\",\n        \"id\": \"6b1b4c1a76d7b9e292aa9465\",\n        \"userInfo\": {\n          \"name\": \"Sara Mohamed\",\n          \"email\": \"patient@ehr.demo\",\n          \"role\": \"patient\"\n        },\n        \"patientInfo\": {\n          \"name\": \"Sara Mohamed\"\n        }\n      }\n    ]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FHIR",
+      "item": [
+        {
+          "name": "Patient  [Person 5]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fhir/Patient/{{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fhir",
+                "Patient",
+                "{{patientId}}"
+              ]
+            },
+            "description": "Implemented by Person 5. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Observation  [Person 5]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fhir/Observation?patient={{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fhir",
+                "Observation"
+              ],
+              "query": [
+                {
+                  "key": "patient",
+                  "value": "{{patientId}}"
+                }
+              ]
+            },
+            "description": "Implemented by Person 5. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "MedicationRequest  [Person 5]",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/fhir/MedicationRequest?patient={{patientId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "fhir",
+                "MedicationRequest"
+              ],
+              "query": [
+                {
+                  "key": "patient",
+                  "value": "{{patientId}}"
+                }
+              ]
+            },
+            "description": "Implemented by Person 5. Contract only - returns 404 until then.",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenDoctor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "tokenPatient",
+      "value": ""
+    },
+    {
+      "key": "tokenDoctor",
+      "value": ""
+    },
+    {
+      "key": "tokenAdmin",
+      "value": ""
+    },
+    {
+      "key": "patientId",
+      "value": ""
+    },
+    {
+      "key": "otherPatientId",
+      "value": ""
+    },
+    {
+      "key": "doctorId",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "medicationId",
+      "value": ""
+    },
+    {
+      "key": "appointmentId",
+      "value": ""
+    }
+  ]
+}
