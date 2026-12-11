@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import PageHeader from "../../components/PageHeader.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import doctorImage from "../../assets/doctor-profile.png";
+import doctorImage from "../../assets/images/doctors/doctor-profile.png";
 
 function DoctorHome() {
   const { lang } = useLanguage();
