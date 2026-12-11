@@ -1,6 +1,6 @@
 # EHR Patient Portal — Backend API
 
-Node 18+ · Express 4 · MongoDB/Mongoose · JWT · Zod · Jest.
+Node.js 22.12+ · Express 4 · MongoDB/Mongoose · JWT · Zod · Jest.
 This repo currently contains **Person 1 (Core Backend)**: Auth, Roles, `checkPatientAccess`, Audit Log, jSend/error handling, admin endpoints, Postman collection, deployment files, and the first entity template (`Patient`).
 
 ## Run it
@@ -13,6 +13,44 @@ npm test                    # set TEST_MONGO_URI to use a local mongod, otherwis
 npm run postman             # regenerates postman/EHR-Portal.postman_collection.json
 ```
 Demo accounts: `admin@ehr.demo`, `doctor@ehr.demo` (owns patient 1), `doctor2@ehr.demo` (owns patient 2), `patient@ehr.demo`, `patient2@ehr.demo`.
+
+## AI Assistant (Gemini free tier)
+
+The authenticated `POST /api/v1/assistant/chat` endpoint sends only the submitted general question and the bounded chat history to Gemini. It never reads or attaches a user profile or EHR record, and conversations are not stored in MongoDB. The UI and API reject common identifier patterns, but users must still avoid names, identifiers, diagnoses tied to a person, records, prescriptions, and lab results.
+
+1. Copy `.env.example` to `.env` without overwriting an existing file.
+2. In Google AI Studio, create a Gemini API key for a project that remains on the no-billing Free tier. Do not enable billing or add the key to frontend variables.
+3. Put the key in `GEMINI_API_KEY` in `ehr-backend/.env`. The default `GEMINI_MODEL=gemini-3.8-flash` is listed as free-tier text generation by Google at the time of this release. Model availability and quotas can change; no paid provider or model fallback is used.
+4. Run `npm ci`, then `npm run dev` as usual.
+
+Free-tier availability may be limited or zero for a project. Quota exhaustion, invalid keys, timeouts, and provider failures return a safe user-facing error. Google documents that free-tier requests may be used to improve its products; use this assistant only for general, non-identifying health education and never enter patient information.
+
+### Chat endpoint
+
+Requires `Authorization: Bearer <JWT>`.
+
+Request:
+
+```json
+{
+  "message": "How can I improve my sleep?",
+  "history": [
+    { "role": "user", "text": "What is sleep hygiene?" },
+    { "role": "assistant", "text": "It means habits that support restful sleep." }
+  ]
+}
+```
+
+Success response:
+
+```json
+{
+  "status": "success",
+  "data": { "reply": "A regular sleep schedule may help..." }
+}
+```
+
+History is limited to six recent messages, with bounded message lengths. The endpoint rate-limits authenticated requests and does not persist either the prompt or response.
 
 ## Structure
 ```

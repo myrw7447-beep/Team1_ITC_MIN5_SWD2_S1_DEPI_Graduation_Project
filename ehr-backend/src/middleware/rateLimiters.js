@@ -25,3 +25,13 @@ exports.authLimiter = rateLimit({
   skip,
   handler: handler('Too many attempts, please try again in 15 minutes'),
 });
+
+// Protect the shared Gemini free-tier quota from rapid repeated requests.
+exports.assistantLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip,
+  handler: handler('Too many assistant requests. Please try again later.'),
+});

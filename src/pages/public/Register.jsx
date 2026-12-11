@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
+import { api } from "../../services/api.js";
 import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
 import "../../styles/public/Register.css";
 
@@ -15,12 +16,12 @@ function Register() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
   const [error, setError] = useState("");
 
@@ -32,11 +33,11 @@ function Register() {
     }, 800);
   };
 
-  const handleRegister = (event) => {
+  const handleRegister = async (event) => {
     event.preventDefault();
     setError("");
 
-    if (!name || !email || !phone || !password || !confirmPassword) {
+    if (!name || !email || !password || !confirmPassword) {
       setError(t("register.required"));
       return;
     }
@@ -49,9 +50,18 @@ function Register() {
       return;
     }
 
-    login({ name, email, phone, role: "patient" }, "mock-token");
-    setShowSuccess(true);
-    setTimeout(() => navigate("/patient"), 1800);
+    setIsSubmitting(true);
+    try {
+      const response = await api.post("/auth/register", { name, email, password });
+      const { user, token } = response.data;
+      login(user, token);
+      setShowSuccess(true);
+      setTimeout(() => navigate("/patient"), 1800);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -83,10 +93,6 @@ function Register() {
               <input id="register-email" type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder={isArabic ? "أدخل بريدك الإلكتروني" : "Enter your email"} required />
             </div>
             <div className="register-input-group">
-              <label htmlFor="register-phone">{isArabic ? "رقم الهاتف" : "Phone Number"}</label>
-              <input id="register-phone" type="tel" dir={isArabic ? "rtl" : "ltr"} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder={isArabic ? "أدخل رقم هاتفك" : "Enter your phone number"} required />
-            </div>
-            <div className="register-input-group">
               <label htmlFor="register-password">{t("auth.password")}</label>
               <div className="register-password-wrapper">
                 <input id="register-password" type={showPassword ? "text" : "password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isArabic ? "أنشئ كلمة مرور" : "Create a password"} required />
@@ -102,7 +108,7 @@ function Register() {
             </div>
 
             {error && <p className="register-error-message" role="alert">{error}</p>}
-            <button type="submit" className="register-submit-btn" disabled={showSuccess}>{t("register.submit")}</button>
+            <button type="submit" className="register-submit-btn" disabled={showSuccess || isSubmitting}>{isSubmitting ? (isArabic ? "جارٍ إنشاء الحساب..." : "Creating account...") : t("register.submit")}</button>
           </form>
 
           <p className="register-login-text">

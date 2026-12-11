@@ -4,7 +4,7 @@
   "description": "EHR Patient Portal - Backend API (Core: Auth, Roles, Patient-access check, Audit Log, jSend)",
   "main": "src/server.js",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "start": "node src/server.js",
@@ -22,6 +22,7 @@
     ]
   },
   "dependencies": {
+    "@google/genai": "^3.9.0",
     "bcryptjs": "^3.0.3",
     "compression": "^1.8.2",
     "cors": "^2.8.6",

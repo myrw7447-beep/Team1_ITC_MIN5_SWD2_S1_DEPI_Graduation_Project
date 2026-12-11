@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import { useTheme } from "../../context/ThemeContext.jsx";
+import { api } from "../../services/api.js";
 import doctorImage from "../../assets/images/auth/doctor-patient.jpg";
 import "../../styles/public/Login.css";
 
@@ -20,6 +21,7 @@ function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   if (!roles.includes(role)) return <Navigate to="/roles" replace />;
@@ -32,14 +34,28 @@ function Login() {
     }, 800);
   };
 
-  const handleLogin = (event) => {
+  const handleLogin = async (event) => {
     event.preventDefault();
+    setError("");
     if (!email || !password) {
       setError(t("login.required"));
       return;
     }
-    login({ name: email.split("@")[0], email, role }, "mock-token");
-    navigate("/" + role);
+    setIsSubmitting(true);
+    try {
+      const response = await api.post("/auth/login", { email, password });
+      const { user, token } = response.data;
+      if (user.role !== role) {
+        setError(isArabic ? "هذا الحساب لا يطابق نوع الحساب المختار." : "This account does not match the selected role.");
+        return;
+      }
+      login(user, token);
+      navigate("/" + user.role);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -91,7 +107,7 @@ function Login() {
             </div>
 
             {error && <div className="login-error-message" role="alert">{error}</div>}
-            <button type="submit" className="login-btn">{t("login.submit")}</button>
+            <button type="submit" className="login-btn" disabled={isSubmitting}>{isSubmitting ? (isArabic ? "جارٍ تسجيل الدخول..." : "Signing in...") : t("login.submit")}</button>
           </form>
 
           {role === "patient" && (

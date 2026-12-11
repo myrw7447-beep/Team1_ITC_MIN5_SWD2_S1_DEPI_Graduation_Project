@@ -183,7 +183,7 @@ Dependency versions below reflect the project lockfile.
 
 ### Requirements
 
-- Node.js version <code>^20.19.0</code> or <code>&gt;=22.12.0</code>, as required by the installed Vite version.
+- Node.js version <code>&gt;=22.12.0</code> (required by the frontend toolchain and current Gemini SDK).
 - npm.
 - Git, if cloning the repository.
 
