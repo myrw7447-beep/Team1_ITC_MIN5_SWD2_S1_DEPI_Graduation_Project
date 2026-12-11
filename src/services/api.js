@@ -1,6 +1,7 @@
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
+const ASSISTANT_BASE_URL = import.meta.env.VITE_ASSISTANT_API_URL || "http://localhost:5001/api/v1";
 
-async function request(path, method = "GET", body, { timeoutMs } = {}) {
+async function request(path, method = "GET", body, { timeoutMs } = {}, baseUrl = BASE_URL) {
   const token = localStorage.getItem("token");
   const headers = { "Content-Type": "application/json" };
   if (token) headers.Authorization = "Bearer " + token;
@@ -9,7 +10,7 @@ async function request(path, method = "GET", body, { timeoutMs } = {}) {
   const timeoutId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   let res;
   try {
-    res = await fetch(BASE_URL + path, {
+    res = await fetch(baseUrl + path, {
       method,
       headers,
       body: body ? JSON.stringify(body) : undefined,
@@ -33,4 +34,8 @@ export const api = {
   get: (path) => request(path),
   post: (path, body, options) => request(path, "POST", body, options),
   patch: (path, body) => request(path, "PATCH", body),
+};
+
+export const assistantApi = {
+  post: (path, body, options) => request(path, "POST", body, options, ASSISTANT_BASE_URL),
 };
