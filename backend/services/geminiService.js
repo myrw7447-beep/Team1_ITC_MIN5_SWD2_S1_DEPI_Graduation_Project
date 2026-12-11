@@ -1,4 +1,3 @@
-const env = require('../config/env');
 const PROVIDER_TIMEOUT_MS = 30000;
 const MAX_PROVIDER_ATTEMPTS = 3;
 const RETRY_BASE_DELAY_MS = 500;
@@ -30,7 +29,7 @@ class GeminiServiceError extends Error {
 let clientPromise;
 
 async function getClient() {
-  if (!env.geminiApiKey) {
+  if (!process.env.GEMINI_API_KEY) {
     throw new GeminiServiceError('not_configured', {
       errorName: 'ConfigurationError',
       httpStatus: null,
@@ -38,20 +37,29 @@ async function getClient() {
       message: 'GEMINI_API_KEY is not configured in the backend environment.',
     });
   }
+
   if (!clientPromise) {
     clientPromise = import('@google/genai').then(({ GoogleGenAI }) => new GoogleGenAI({
-      apiKey: env.geminiApiKey,
-      // Keep SDK retries disabled so only the explicitly bounded retry policy below runs.
+      apiKey: process.env.GEMINI_API_KEY,
       httpOptions: { timeout: PROVIDER_TIMEOUT_MS, retryOptions: { attempts: 1 } },
     }));
   }
   return clientPromise;
 }
 
-const networkErrorCodes = new Set(['ECONNREFUSED', 'ECONNRESET', 'ENOTFOUND', 'EAI_AGAIN', 'ETIMEDOUT', 'ENETUNREACH', 'EHOSTUNREACH']);
+const networkErrorCodes = new Set([
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'ENOTFOUND',
+  'EAI_AGAIN',
+  'ETIMEDOUT',
+  'ENETUNREACH',
+  'EHOSTUNREACH',
+]);
 
 function parseGoogleError(error) {
   const candidates = [error?.response?.data, error?.response?.body, error?.body, error?.error, error?.message];
+
   for (const candidate of candidates) {
     if (candidate && typeof candidate === 'object') {
       const parsed = candidate.error || candidate;
@@ -59,6 +67,7 @@ function parseGoogleError(error) {
       continue;
     }
     if (typeof candidate !== 'string') continue;
+
     const jsonStart = candidate.indexOf('{');
     if (jsonStart < 0) continue;
     try {
@@ -69,21 +78,30 @@ function parseGoogleError(error) {
       // SDK error messages are not guaranteed to contain a JSON response body.
     }
   }
+
   return {};
 }
 
 function safeProviderDiagnostics(error) {
   const googleError = parseGoogleError(error);
-  const numericStatus = [error?.statusCode, error?.response?.status, typeof error?.status === 'number' ? error.status : null, googleError.code]
-    .map(Number)
-    .find((value) => Number.isInteger(value) && value >= 100 && value <= 599) || null;
-  const fallbackErrorCode = typeof error?.code === 'string' && !networkErrorCodes.has(error.code) ? error.code : null;
-  const rawGoogleCode = googleError.status || (typeof error?.status === 'string' ? error.status : null) || fallbackErrorCode;
+  const numericStatus = [
+    error?.statusCode,
+    error?.response?.status,
+    typeof error?.status === 'number' ? error.status : null,
+    googleError.code,
+  ].map(Number).find((value) => Number.isInteger(value) && value >= 100 && value <= 599) || null;
+  const fallbackErrorCode = typeof error?.code === 'string' && !networkErrorCodes.has(error.code)
+    ? error.code
+    : null;
+  const rawGoogleCode = googleError.status
+    || (typeof error?.status === 'string' ? error.status : null)
+    || fallbackErrorCode;
   const googleApiCode = typeof rawGoogleCode === 'string' && /^[A-Z][A-Z0-9_]{1,63}$/.test(rawGoogleCode)
     ? rawGoogleCode
     : (Number.isInteger(googleError.code) ? String(googleError.code) : null);
   const rawMessage = `${googleError.message || ''} ${error?.message || ''}`;
-  const networkCode = [error?.code, error?.cause?.code].find((value) => typeof value === 'string' && networkErrorCodes.has(value)) || null;
+  const networkCode = [error?.code, error?.cause?.code]
+    .find((value) => typeof value === 'string' && networkErrorCodes.has(value)) || null;
   const lowered = rawMessage.toLowerCase();
   let code = 'provider_unavailable';
   let message = numericStatus ? `Google API request failed (HTTP ${numericStatus}).` : 'Google API request failed.';
@@ -117,8 +135,18 @@ function safeProviderDiagnostics(error) {
     message = 'The Google Gen AI SDK is unavailable in backend dependencies.';
   }
 
-  const errorName = typeof error?.name === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(error.name) ? error.name : 'Error';
-  return { code, diagnostics: { errorName, httpStatus: numericStatus, googleApiCode, message } };
+  const errorName = typeof error?.name === 'string' && /^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(error.name)
+    ? error.name
+    : 'Error';
+  return {
+    code,
+    diagnostics: {
+      errorName,
+      httpStatus: numericStatus,
+      googleApiCode,
+      message,
+    },
+  };
 }
 
 function isRetryableProviderError(error) {
@@ -140,7 +168,7 @@ async function generateWithRetry(request, sleep = wait) {
       const retryDelayMs = RETRY_BASE_DELAY_MS * (2 ** (attempt - 1));
       const { diagnostics } = safeProviderDiagnostics(error);
       console.warn('[Gemini] transient provider failure; retrying', {
-        model: env.geminiModel,
+        model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
         attempt,
         nextAttempt: attempt + 1,
         httpStatus: diagnostics.httpStatus,
@@ -164,14 +192,14 @@ async function generateAssistantReply({ message, history }) {
     contents.push({ role: 'user', parts: [{ text: message }] });
 
     const response = await generateWithRetry(() => ai.models.generateContent({
-        model: env.geminiModel,
-        contents,
-        config: {
-          systemInstruction: SYSTEM_INSTRUCTION,
-          temperature: 0.25,
-          maxOutputTokens: 800,
-        },
-      }));
+      model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
+      contents,
+      config: {
+        systemInstruction: SYSTEM_INSTRUCTION,
+        temperature: 0.25,
+        maxOutputTokens: 800,
+      },
+    }));
 
     const reply = typeof response.text === 'string' ? response.text.trim() : '';
     if (!reply) throw new Error('Empty model response');
@@ -183,4 +211,9 @@ async function generateAssistantReply({ message, history }) {
   }
 }
 
-module.exports = { generateAssistantReply, GeminiServiceError, safeProviderDiagnostics, generateWithRetry };
+module.exports = {
+  generateAssistantReply,
+  GeminiServiceError,
+  safeProviderDiagnostics,
+  generateWithRetry,
+};

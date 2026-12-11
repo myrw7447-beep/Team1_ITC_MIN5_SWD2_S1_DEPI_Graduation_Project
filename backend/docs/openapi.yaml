@@ -107,6 +107,46 @@ paths:
         '401':
           description: Current password is incorrect
 
+  /assistant/chat:
+    post:
+      tags: [Assistant]
+      summary: Ask a general health education question
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message:
+                  type: string
+                  maxLength: 500
+                history:
+                  type: array
+                  maxItems: 6
+                  items:
+                    type: object
+                    required: [role, text]
+                    properties:
+                      role:
+                        type: string
+                        enum: [user, assistant]
+                      text:
+                        type: string
+                        maxLength: 250
+      responses:
+        '200':
+          description: General health education response
+        '400':
+          description: Invalid request
+        '422':
+          description: Personal or identifying information detected
+        '503':
+          description: AI provider unavailable
+
   /me/profile:
     get:
       tags: [Patient]

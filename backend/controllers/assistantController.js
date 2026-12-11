@@ -1,7 +1,6 @@
 const AppError = require('../utils/AppError');
 const catchAsync = require('../utils/catchAsync');
-const { sendSuccess } = require('../utils/response');
-const env = require('../config/env');
+const { sendResponse } = require('../utils/sendResponse');
 const { generateAssistantReply, GeminiServiceError } = require('../services/geminiService');
 
 const sensitivePatterns = [
@@ -14,11 +13,6 @@ const sensitivePatterns = [
   /(?:اسمي\s+\S+|رقم\s+(?:المريض|الملف|الهوية|قومي)|تاريخ\s+ميلادي|مواليد\s+\d|نتيجة\s+تحالِيلي|نتائج\s+تحالِيلي|تشخيصي|تم\s+تشخيصي|روشتتي|وصفتي\s+الطبية)/u,
 ];
 
-function containsSensitiveDetails(message, history) {
-  const text = [message, ...history.map((item) => item.text)].join('\n');
-  return sensitivePatterns.some((pattern) => pattern.test(text));
-}
-
 const safeProviderMessages = {
   not_configured: 'The assistant is not configured yet.',
   invalid_api_key: 'The assistant is temporarily unavailable.',
@@ -27,34 +21,46 @@ const safeProviderMessages = {
   permission_denied: 'The assistant is temporarily unavailable.',
   network_error: 'The assistant is temporarily unavailable. Please try again later.',
   sdk_unavailable: 'The assistant is temporarily unavailable. Please try again later.',
-  temporary_failure: 'Google is temporarily unavailable after several attempts. Please try again shortly.',
+  temporary_failure: 'Google is temporarily unavailable after several attempts.',
   quota: 'The assistant has reached its current free usage limit. Try again later.',
   timeout: 'The assistant took too long to respond. Please try again.',
   provider_unavailable: 'The assistant is temporarily unavailable. Please try again later.',
 };
 
+function containsSensitiveDetails(message, history) {
+  const text = [message, ...history.map((item) => item.text)].join('\n');
+  return sensitivePatterns.some((pattern) => pattern.test(text));
+}
+
 exports.chat = catchAsync(async (req, res, next) => {
   const { message, history } = req.body;
 
   if (containsSensitiveDetails(message, history)) {
-    return next(new AppError('For privacy, remove names, contact details, identifiers, and personal record information before asking a general question.', 422));
+    return next(new AppError(
+      'For privacy, remove names, contact details, identifiers, and personal record information before asking a general question.',
+      422
+    ));
   }
 
   try {
     const reply = await generateAssistantReply({ message, history });
-    return sendSuccess(res, 200, { reply });
+    return sendResponse(res, 200, { reply });
   } catch (error) {
     if (!(error instanceof GeminiServiceError)) throw error;
+
     const details = error.diagnostics || {};
     console.error('[Gemini] upstream request failed', {
-      model: env.geminiModel,
+      model: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
       category: error.code,
       errorName: details.errorName || 'GeminiServiceError',
       httpStatus: details.httpStatus || null,
       googleApiCode: details.googleApiCode || null,
       message: details.message || 'Google API request failed.',
     });
+
     const messageText = safeProviderMessages[error.code] || safeProviderMessages.provider_unavailable;
     return res.status(503).json({ status: 'error', message: messageText });
   }
 });
+
+exports.containsSensitiveDetails = containsSensitiveDetails;

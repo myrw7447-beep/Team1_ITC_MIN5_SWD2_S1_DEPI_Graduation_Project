@@ -43,6 +43,7 @@ app.use('/api/v1', require('./routes/appointmentRoutes'));
 app.use('/api/v1', require('./routes/doctorRoutes'));
 app.use('/api/v1', require('./routes/adminRoutes'));
 app.use('/api/v1', require('./routes/fhirRoutes'));
+app.use('/api/v1', require('./routes/assistantRoutes'));
 app.use('/api/v1', require('./routes/communicationRoutes'));
 
 app.use((req, res, next) => {
