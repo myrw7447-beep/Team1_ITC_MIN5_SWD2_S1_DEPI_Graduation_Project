@@ -1,0 +1,573 @@
+openapi: 3.0.3
+info:
+  title: EHR Patient Portal API
+  version: 1.0.0
+  description: Electronic Health Record (EHR) Patient Portal API with RBAC, Patient Ownership Access Control, Audit Logging, and HL7 FHIR R4 read endpoints.
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+paths:
+  /health:
+    get:
+      tags: [Health]
+      summary: Health check
+      responses:
+        '200':
+          description: Server is healthy
+          content:
+            application/json:
+              example:
+                status: success
+                data:
+                  ok: true
+
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a new patient account
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Sara Ali
+              email: sara@demo.com
+              password: Passw0rd!
+              dateOfBirth: '1995-04-12'
+              gender: female
+              bloodType: A+
+      responses:
+        '201':
+          description: Patient registered
+        '400':
+          description: Validation error or duplicate email
+
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Authenticate user and issue JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              email: patient1@demo.com
+              password: Demo@12345
+      responses:
+        '200':
+          description: Authenticated
+          content:
+            application/json:
+              example:
+                status: success
+                data:
+                  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                  user:
+                    id: 6740a0aa11bb22cc33dd4401
+                    name: Sara Ali
+                    email: patient1@demo.com
+                    role: patient
+                    isActive: true
+        '401':
+          description: Email or password is incorrect
+
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: Get current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user returned
+        '401':
+          description: Not logged in
+
+  /auth/update-password:
+    patch:
+      tags: [Auth]
+      summary: Update current user password
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              currentPassword: Demo@12345
+              newPassword: NewPassword123!
+      responses:
+        '200':
+          description: Password updated and new JWT returned
+        '401':
+          description: Current password is incorrect
+
+  /me/profile:
+    get:
+      tags: [Patient]
+      summary: Get own patient profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Own patient profile
+
+  /me/lab-results:
+    get:
+      tags: [Patient]
+      summary: Get own lab results
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [normal, high, low]
+        - in: query
+          name: page
+          schema:
+            type: integer
+        - in: query
+          name: limit
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginated lab results
+          content:
+            application/json:
+              example:
+                status: success
+                results: 1
+                pagination:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  totalPages: 1
+                data:
+                  labResults:
+                    - id: 6740a1f2c3d4e5f607182930
+                      patient: 6740a0aa11bb22cc33dd44ee
+                      testName: Hemoglobin
+                      value: 9.8
+                      unit: g/dL
+                      referenceMin: 12
+                      referenceMax: 16
+                      status: low
+                      date: '2026-11-20T09:30:00.000Z'
+        '401':
+          description: Not logged in
+
+  /me/medications:
+    get:
+      tags: [Patient]
+      summary: Get own medications
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: isActive
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Paginated medications
+
+  /me/appointments:
+    get:
+      tags: [Patient]
+      summary: Get own appointments
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Paginated appointments
+
+  /doctor/patients:
+    get:
+      tags: [Doctor]
+      summary: List linked patients for the authenticated doctor
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Paginated patient list
+
+  /patients/{id}:
+    get:
+      tags: [Doctor]
+      summary: Get patient medical profile (linked doctor only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Patient profile
+        '403':
+          description: Doctor not linked to patient
+
+  /patients/{id}/lab-results:
+    get:
+      tags: [Doctor]
+      summary: List patient lab results
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [normal, high, low]
+      responses:
+        '200':
+          description: Paginated lab results
+    post:
+      tags: [Doctor]
+      summary: Create lab result (status calculated server-side)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              testName: Hemoglobin
+              value: 9.8
+              unit: g/dL
+              referenceMin: 12
+              referenceMax: 16
+              date: '2026-11-20T09:30:00.000Z'
+      responses:
+        '201':
+          description: Lab result created with computed status
+        '403':
+          description: Forbidden
+
+  /patients/{id}/medications:
+    get:
+      tags: [Doctor]
+      summary: List patient medications
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated medications
+    post:
+      tags: [Doctor]
+      summary: Prescribe medication for patient
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Metformin
+              dose: 500mg
+              frequency: twice daily
+              startDate: '2026-11-20'
+              endDate: null
+      responses:
+        '201':
+          description: Medication created
+
+  /medications/{id}:
+    patch:
+      tags: [Doctor]
+      summary: Update or stop a medication
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              dose: 850mg
+              isActive: false
+      responses:
+        '200':
+          description: Medication updated
+
+  /patients/{id}/notes:
+    get:
+      tags: [Doctor]
+      summary: List clinical notes for patient
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Paginated clinical notes
+    post:
+      tags: [Doctor]
+      summary: Add clinical note for patient
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              text: Patient reports improvement.
+      responses:
+        '201':
+          description: Note created
+
+  /patients/{id}/appointments:
+    post:
+      tags: [Doctor]
+      summary: Schedule appointment for patient
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              date: '2026-12-10T10:00:00.000Z'
+              reason: Follow-up
+      responses:
+        '201':
+          description: Appointment scheduled
+
+  /appointments/{id}:
+    patch:
+      tags: [Doctor]
+      summary: Update or cancel appointment
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              status: cancelled
+      responses:
+        '200':
+          description: Appointment updated
+
+  /admin/users:
+    get:
+      tags: [Admin]
+      summary: List all users with optional role filter
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: role
+          schema:
+            type: string
+            enum: [patient, doctor, admin]
+      responses:
+        '200':
+          description: Paginated user list
+    post:
+      tags: [Admin]
+      summary: Create doctor or admin account
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Dr. Omar
+              email: omar@demo.com
+              password: Passw0rd!
+              role: doctor
+      responses:
+        '201':
+          description: User created
+
+  /admin/users/{id}:
+    patch:
+      tags: [Admin]
+      summary: Activate/deactivate user or change role
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              isActive: false
+      responses:
+        '200':
+          description: User updated
+
+  /admin/patients/{id}/doctors:
+    patch:
+      tags: [Admin]
+      summary: Replace patient assigned doctors list
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              doctors: ['6740a0aa11bb22cc33dd4410']
+      responses:
+        '200':
+          description: Doctors updated
+
+  /admin/audit-logs:
+    get:
+      tags: [Admin]
+      summary: Query audit logs
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: user
+          schema:
+            type: string
+        - in: query
+          name: patient
+          schema:
+            type: string
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date-time
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date-time
+      responses:
+        '200':
+          description: Paginated audit logs
+
+  /fhir/Patient/{id}:
+    get:
+      tags: [FHIR]
+      summary: Get FHIR Patient resource
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Raw FHIR Patient resource (application/fhir+json)
+
+  /fhir/Observation:
+    get:
+      tags: [FHIR]
+      summary: Get FHIR Bundle of Observation resources
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: patient
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: FHIR searchset Bundle (application/fhir+json)
+
+  /fhir/MedicationRequest:
+    get:
+      tags: [FHIR]
+      summary: Get FHIR Bundle of MedicationRequest resources
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: patient
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: FHIR searchset Bundle (application/fhir+json)
