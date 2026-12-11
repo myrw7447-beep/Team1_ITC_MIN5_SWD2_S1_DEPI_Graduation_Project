@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import PageHeader from "../../components/PageHeader.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import { api } from "../../services/api.js";
+import { assistantApi } from "../../services/api.js";
 import "../../styles/AiAssistant.css";
 
 const MAX_HISTORY_MESSAGES = 6;
@@ -128,7 +128,7 @@ function AiAssistant() {
     }
 
     try {
-      const response = await api.post("/assistant/chat", { message, history }, { timeoutMs: ASSISTANT_REQUEST_TIMEOUT_MS });
+      const response = await assistantApi.post("/assistant/chat", { message, history }, { timeoutMs: ASSISTANT_REQUEST_TIMEOUT_MS });
       const reply = response.data?.reply;
       if (typeof reply !== "string" || !reply.trim()) throw new Error("Invalid assistant response");
       setMessages((current) => [...current, { id: crypto.randomUUID(), sender: "assistant", text: reply.trim() }]);

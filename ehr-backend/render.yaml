@@ -3,6 +3,7 @@ services:
   - type: web
     name: ehr-portal-api
     runtime: node
+    rootDir: ehr-backend
     plan: free
     buildCommand: npm ci --omit=dev
     startCommand: npm start
@@ -13,8 +14,10 @@ services:
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
-        generateValue: true
+        sync: false
       - key: JWT_EXPIRES_IN
         value: 1d
       - key: CLIENT_URL
         sync: false   # e.g. https://your-frontend.vercel.app  (comma separated for several)
+      - key: GEMINI_API_KEY
+        sync: false

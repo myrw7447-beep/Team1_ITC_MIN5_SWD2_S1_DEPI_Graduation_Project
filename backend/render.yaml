@@ -1,0 +1,22 @@
+# Render Blueprint for the domain API in backend/.
+# Set FRONTEND_URL to the deployed Vercel origin.
+services:
+  - type: web
+    name: shifa-domain-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        sync: false
