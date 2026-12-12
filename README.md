@@ -223,3 +223,12 @@ Potential future improvements may include expanded accessibility validation, aut
 ## Acknowledgments
 
 SHIFA uses React, React DOM, React Router, Bootstrap, Bootstrap Icons, Vite, and Oxlint. See the package manifest and lockfile for the complete dependency list.
+
+
+## Frontend / Backend integration notes
+
+The frontend now uses `VITE_API_URL` as the single API base URL (default: `http://localhost:5000/api/v1`). The AI assistant also uses this same Express API; a separate assistant port is not required.
+
+Patient screens read their profile, appointments, lab results, medications, linked doctors, notifications, messages, and FHIR resources from the backend. Doctors load their assigned patients and related clinical records from the backend and can create/delete notes, prescriptions, and lab results, and update appointment status. Admin screens load users, audit logs, and statistics from the admin API.
+
+The following screens remain intentionally unavailable until a backend contract is implemented: admin appointment browsing (the admin role is not allowed to read clinical records), global system settings, and password-reset email flow. The patient appointment request API only permits booking with doctors already assigned to the patient's medical record.

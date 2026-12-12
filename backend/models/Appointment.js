@@ -28,4 +28,7 @@ const appointmentSchema = new mongoose.Schema({
   },
 });
 
+// Prevent two patients from taking the same active slot, including concurrent requests.
+appointmentSchema.index({ doctor: 1, date: 1 }, { unique: true, partialFilterExpression: { status: 'scheduled' } });
+
 module.exports = mongoose.model('Appointment', appointmentSchema);

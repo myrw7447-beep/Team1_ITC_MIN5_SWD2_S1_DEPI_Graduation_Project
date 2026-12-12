@@ -1,104 +1,49 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHeader from "../../components/PageHeader.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import { api } from "../../services/api.js";
 
-function AdminHome() {
+export default function AdminHome() {
   const { lang } = useLanguage();
   const isArabic = lang === "ar";
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
-  const stats = [
-    { title: ["إجمالي المستخدمين", "Total Users"], number: "248", icon: "bi-people" },
-    { title: ["الأطباء", "Doctors"], number: "32", icon: "bi-person-heart" },
-    { title: ["المرضى", "Patients"], number: "210", icon: "bi-person" },
-    { title: ["المواعيد", "Appointments"], number: "86", icon: "bi-calendar-check" },
+  useEffect(() => {
+    let active = true;
+    api.get("/admin/statistics")
+      .then(({ data }) => { if (active) setStats(data.statistics); })
+      .catch((err) => { if (active) setError(err.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
+
+  const cards = [
+    ["totalUsers", isArabic ? "إجمالي المستخدمين" : "Total Users", "bi-people"],
+    ["doctors", isArabic ? "الأطباء" : "Doctors", "bi-person-heart"],
+    ["patients", isArabic ? "المرضى" : "Patients", "bi-person"],
+    ["pendingAppointments", isArabic ? "المواعيد المجدولة" : "Scheduled Appointments", "bi-calendar-check"],
+    ["completedAppointments", isArabic ? "المواعيد المكتملة" : "Completed Appointments", "bi-check-circle"],
+    ["newUsersThisWeek", isArabic ? "مستخدمون جدد هذا الأسبوع" : "New Users This Week", "bi-person-plus"],
   ];
 
-  const links = [
-    { title: ["إدارة المرضى", "Manage Patients"], path: "/admin/patients", icon: "bi-people" },
-    { title: ["إدارة الأطباء", "Manage Doctors"], path: "/admin/doctors", icon: "bi-person-heart" },
-    { title: ["المواعيد", "Appointments"], path: "/admin/appointments", icon: "bi-calendar3" },
-    { title: ["المستخدمون والأدوار", "Users & Roles"], path: "/admin/users", icon: "bi-shield-check" },
-  ];
-
-  return (
-    <div>
-      <PageHeader
-        title={isArabic ? "الرئيسية" : "Dashboard"}
-        subtitle={
-          isArabic
-            ? "نظرة عامة على منصة شفا"
-            : "Shifa platform overview"
-        }
-      />
-
-      <div className="row g-3 mb-4">
-        {stats.map((item) => (
-          <div className="col-12 col-sm-6 col-xl-3" key={item.title[1]}>
-            <div className="card-box p-3 h-100">
-              <div className="d-flex justify-content-between align-items-center">
-                <span className="text-secondary">
-                  {item.title[isArabic ? 0 : 1]}
-                </span>
-                <i className={`bi ${item.icon} fs-4 text-primary`}></i>
-              </div>
-              <h3 className="mt-3 mb-0">{item.number}</h3>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="row g-3 mb-4">
-        {links.map((item) => (
-          <div className="col-12 col-sm-6 col-xl-3" key={item.path}>
-            <Link
-              to={item.path}
-              className="card-box p-3 d-flex align-items-center gap-3 text-decoration-none"
-            >
-              <i className={`bi ${item.icon} fs-3 text-primary`}></i>
-              <span className="fw-semibold">
-                {item.title[isArabic ? 0 : 1]}
-              </span>
-            </Link>
-          </div>
-        ))}
-      </div>
-
-      <div className="card-box p-3 p-md-4">
-        <h5 className="mb-3">
-          {isArabic ? "ملخص النشاط" : "Activity Summary"}
-        </h5>
-
-        <div className="table-responsive">
-          <table className="table align-middle mb-0">
-            <thead>
-              <tr>
-                <th>{isArabic ? "النشاط" : "Activity"}</th>
-                <th>{isArabic ? "العدد" : "Count"}</th>
-                <th>{isArabic ? "الفترة" : "Period"}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>{isArabic ? "المواعيد" : "Appointments"}</td>
-                <td>18</td>
-                <td>{isArabic ? "اليوم" : "Today"}</td>
-              </tr>
-              <tr>
-                <td>{isArabic ? "المستخدمون الجدد" : "New Users"}</td>
-                <td>12</td>
-                <td>{isArabic ? "هذا الأسبوع" : "This Week"}</td>
-              </tr>
-              <tr>
-                <td>{isArabic ? "طلبات الانتظار" : "Pending Requests"}</td>
-                <td>7</td>
-                <td>{isArabic ? "حاليًا" : "Now"}</td>
-              </tr>
-            </tbody>
-          </table>
+  return <div>
+    <PageHeader title={isArabic ? "الرئيسية" : "Dashboard"} subtitle={isArabic ? "نظرة عامة مباشرة من النظام" : "Live system overview"} />
+    {loading && <p className="text-secondary">{isArabic ? "جارٍ تحميل الإحصائيات..." : "Loading statistics..."}</p>}
+    {error && <div className="alert alert-danger">{error}</div>}
+    {stats && <div className="row g-3 mb-4">
+      {cards.map(([key, title, icon]) => <div className="col-12 col-sm-6 col-xl-4" key={key}>
+        <div className="card-box p-3 h-100">
+          <div className="d-flex justify-content-between"><span className="text-secondary">{title}</span><i className={`bi ${icon} fs-4 text-primary`} /></div>
+          <h3 className="mt-3 mb-0">{stats[key] ?? 0}</h3>
         </div>
-      </div>
+      </div>)}
+    </div>}
+    <div className="d-flex flex-wrap gap-2">
+      <Link className="btn btn-outline-primary" to="/admin/users">{isArabic ? "إدارة المستخدمين" : "Manage Users"}</Link>
+      <Link className="btn btn-outline-primary" to="/admin/activity">{isArabic ? "سجل النشاط" : "Audit Log"}</Link>
     </div>
-  );
+  </div>;
 }
-
-export default AdminHome;

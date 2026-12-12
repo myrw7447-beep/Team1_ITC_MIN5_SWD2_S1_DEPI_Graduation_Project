@@ -36,6 +36,16 @@ const userSchema = new mongoose.Schema(
     experience: { type: Number, min: 0, default: 0 },
     address: { type: String, trim: true, default: '' },
     bio: { type: String, trim: true, maxlength: 2000, default: '' },
+    // Weekly clinic hours in the doctor's local timezone. dayOfWeek: 0=Sunday ... 6=Saturday.
+    weeklyAvailability: {
+      type: [{
+        dayOfWeek: { type: Number, min: 0, max: 6, required: true },
+        periods: [{ name: { type: String, enum: ['morning', 'afternoon', 'evening'], default: 'morning' }, start: { type: String, match: /^([01]\d|2[0-3]):[0-5]\d$/ }, end: { type: String, match: /^([01]\d|2[0-3]):[0-5]\d$/ } }],
+      }],
+      default: [],
+    },
+    appointmentDuration: { type: Number, min: 10, max: 120, default: 30 },
+    clinicTimeZone: { type: String, trim: true, default: 'Africa/Cairo' },
     passwordChangedAt: Date,
   },
   {
