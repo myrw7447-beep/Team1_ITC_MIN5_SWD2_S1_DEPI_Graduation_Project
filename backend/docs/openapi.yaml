@@ -107,6 +107,64 @@ paths:
         '401':
           description: Current password is incorrect
 
+  /me/profile:
+    get:
+      tags: [Patient]
+      summary: Get the authenticated patient's profile and linked doctors
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Patient profile returned
+    patch:
+      tags: [Patient]
+      summary: Update authenticated patient's personal and medical profile fields
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              name: Sara Ali
+              phone: '01000000000'
+              dateOfBirth: '1995-04-12'
+              gender: female
+              bloodType: A+
+      responses:
+        '200':
+          description: Patient profile updated
+        '400':
+          description: Validation error
+
+  /me/appointments:
+    get:
+      tags: [Patient]
+      summary: List the authenticated patient's appointments
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Appointments returned
+    post:
+      tags: [Patient]
+      summary: Request an appointment with a doctor already linked to the patient
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              doctor: 6740a0aa11bb22cc33dd4402
+              date: '2026-12-20T10:00:00.000Z'
+              reason: Follow-up
+      responses:
+        '201':
+          description: Appointment request created
+        '403':
+          description: Doctor is not assigned to this patient
+
   /assistant/chat:
     post:
       tags: [Assistant]

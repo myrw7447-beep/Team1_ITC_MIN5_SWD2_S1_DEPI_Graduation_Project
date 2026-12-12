@@ -1,257 +1,78 @@
-import { useAuth } from "../../context/AuthContext.jsx";
-
+import { useEffect, useState } from "react";
+import PageHeader from "../../components/PageHeader.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
-import { useTheme } from "../../context/ThemeContext.jsx";
-import { useState, useRef } from 'react'
+import { api } from "../../services/api.js";
 
-
-import "../../styles/patient/Profile.css";
-
-function Profile() {
-  const { lang, dir } = useLanguage();
-  const { theme } = useTheme();
+export default function Profile() {
+  const { lang } = useLanguage();
   const isArabic = lang === "ar";
-  const { user, login } = useAuth();
+  const [profile, setProfile] = useState({});
+  const [form, setForm] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
-  const fileInputRef = useRef(null)
+  useEffect(() => {
+    let active = true;
+    api.get("/me/profile").then(({ data }) => {
+      if (!active) return;
+      const patient = data.patient || {};
+      const next = {
+        name: patient.user?.name || "",
+        email: patient.user?.email || "",
+        phone: patient.user?.phone || "",
+        dateOfBirth: patient.dateOfBirth ? new Date(patient.dateOfBirth).toISOString().slice(0,10) : "",
+        gender: patient.gender || "unknown",
+        bloodType: patient.bloodType || "",
+      };
+      setProfile(patient); setForm(next);
+    }).catch((err) => { if (active) setError(err.message); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, []);
 
-  const [isEditing, setIsEditing] = useState(false)
+  const change = (event) => setForm((prev) => ({ ...prev, [event.target.name]: event.target.value }));
+  const save = async (event) => {
+    event.preventDefault(); setSaving(true); setError(""); setMessage("");
+    try {
+      const payload = { ...form };
+      if (!payload.dateOfBirth) delete payload.dateOfBirth;
+      const { data } = await api.patch("/me/profile", payload);
+      setProfile(data.patient);
+      setMessage(isArabic ? "تم تحديث الملف الشخصي." : "Profile updated successfully.");
+    } catch (err) { setError(err.message); }
+    finally { setSaving(false); }
+  };
 
-  const [patient, setPatient] = useState({
-    name: user?.name || "",
-    email: user?.email || "",
-    phone: user?.phone || "",
-    birthDate: user?.birthDate || "",
-    gender: user?.gender || 'male',
-    image: user?.image || "",
-  })
-
-  const [editedPatient, setEditedPatient] = useState(patient)
-
-  const handleChange = (e) => {
-    setEditedPatient({
-      ...editedPatient,
-      [e.target.name]: e.target.value,
-    })
-  }
-
-  const handleImageChange = (e) => {
-    const file = e.target.files?.[0]
-
-    if (!file) return
-
-    if (!file.type.startsWith('image/')) {
-      alert(isArabic ? 'من فضلك اختر صورة صحيحة' : 'Please choose a valid image')
-      return
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      alert(isArabic ? 'حجم الصورة يجب ألا يتجاوز 5 ميجابايت' : 'Image must be smaller than 5 MB')
-      e.target.value = ''
-      return
-    }
-
-    const reader = new FileReader()
-
-    reader.onload = () => {
-      setEditedPatient((previous) => ({
-        ...previous,
-        image: reader.result,
-      }))
-    }
-
-    reader.readAsDataURL(file)
-    e.target.value = ''
-  }
-
-  const handleSave = () => {
-    setPatient(editedPatient)
-    const token = localStorage.getItem("token")
-    if (token) login({ ...user, ...editedPatient }, token)
-    setIsEditing(false)
-  }
-
-  const handleCancel = () => {
-    setEditedPatient(patient)
-    setIsEditing(false)
-  }
-
-  const fields = [
-    {
-      name: 'name',
-      label: isArabic ? 'الاسم بالكامل' : 'Full Name',
-      icon: 'bi-person',
-      type: 'text',
-    },
-    {
-      name: 'email',
-      label: isArabic ? 'البريد الإلكتروني' : 'Email Address',
-      icon: 'bi-envelope',
-      type: 'email',
-    },
-    {
-      name: 'phone',
-      label: isArabic ? 'رقم الهاتف' : 'Phone Number',
-      icon: 'bi-telephone',
-      type: 'tel',
-    },
-    {
-      name: 'birthDate',
-      label: isArabic ? 'تاريخ الميلاد' : 'Date of Birth',
-      icon: 'bi-calendar3',
-      type: 'date',
-    },
-  ]
-
-  return (
-    <div className="profile-page" dir={dir} data-bs-theme={theme}>
-
-      <div className="profile-heading">
-        <div>
-          <h2>{isArabic ? 'الملف الشخصي' : 'My Profile'}</h2>
-          <p>
-            {isArabic
-              ? 'اعرض وعدّل بياناتك الشخصية'
-              : 'View and manage your personal information'}
-          </p>
+  if (loading) return <div className="container py-4">{isArabic ? "جارٍ تحميل الملف..." : "Loading profile..."}</div>;
+  return <div className="container-fluid py-2">
+    <PageHeader title={isArabic ? "الملف الشخصي" : "My Profile"} subtitle={isArabic ? "بياناتك الشخصية والطبية المحفوظة في النظام" : "Your personal and medical information stored in SHIFA"} />
+    <form className="card-box p-3 p-md-4" style={{ maxWidth: 760 }} onSubmit={save}>
+      {error && <div className="alert alert-danger">{error}</div>}
+      {message && <div className="alert alert-success">{message}</div>}
+      <div className="row g-3">
+        {[
+          ["name", isArabic ? "الاسم" : "Name", "text"],
+          ["email", isArabic ? "البريد الإلكتروني" : "Email", "email"],
+          ["phone", isArabic ? "الهاتف" : "Phone", "tel"],
+          ["dateOfBirth", isArabic ? "تاريخ الميلاد" : "Date of birth", "date"],
+          ["bloodType", isArabic ? "فصيلة الدم" : "Blood type", "text"],
+        ].map(([name, label, type]) => <div className="col-md-6" key={name}>
+          <label className="form-label">{label}</label>
+          <input className="form-control" name={name} type={type} value={form[name] || ""} onChange={change} />
+        </div>)}
+        <div className="col-md-6">
+          <label className="form-label">{isArabic ? "النوع" : "Gender"}</label>
+          <select className="form-select" name="gender" value={form.gender || "unknown"} onChange={change}>
+            <option value="unknown">{isArabic ? "غير محدد" : "Unknown"}</option>
+            <option value="male">{isArabic ? "ذكر" : "Male"}</option>
+            <option value="female">{isArabic ? "أنثى" : "Female"}</option>
+            <option value="other">{isArabic ? "آخر" : "Other"}</option>
+          </select>
         </div>
       </div>
-
-      <div className="profile-card glass-card">
-
-        <div className="profile-top">
-
-          <div className="profile-avatar-wrapper">
-            <div className="profile-avatar">
-              {editedPatient.image ? (
-                <img
-                  src={editedPatient.image}
-                  alt="Patient"
-                  className="profile-avatar-image"
-                />
-              ) : (
-                <i className="bi bi-person" aria-hidden="true" />
-              )}
-            </div>
-
-            {isEditing && (
-              <>
-                <button
-                  type="button"
-                  className="profile-camera-btn"
-                  onClick={() => fileInputRef.current?.click()}
-                  title={isArabic ? 'تغيير الصورة' : 'Change Photo'}
-                >
-                  <i className="bi bi-camera" aria-hidden="true" />
-                </button>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  hidden
-                  onChange={handleImageChange}
-                />
-              </>
-            )}
-          </div>
-
-          <div className="profile-user-info">
-            <h3>{editedPatient.name}</h3>
-            <p>{editedPatient.email}</p>
-            <span>
-              {isArabic ? 'مريض' : 'Patient'}
-            </span>
-          </div>
-
-        </div>
-
-        <div className="profile-divider"></div>
-
-        <div className="profile-section-heading">
-          <h3>
-            {isArabic ? 'المعلومات الشخصية' : 'Personal Information'}
-          </h3>
-
-          {!isEditing && (
-            <button
-              className="profile-edit-btn"
-              onClick={() => {
-                setEditedPatient(patient)
-                setIsEditing(true)
-              }}
-            >
-              <i className="bi bi-pencil" aria-hidden="true" />
-              {isArabic ? 'تعديل البيانات' : 'Edit Profile'}
-            </button>
-          )}
-        </div>
-
-        <div className="profile-fields">
-          {fields.map((field) => (
-            <div className="profile-field" key={field.name}>
-              <label>{field.label}</label>
-
-              <div className="profile-input-wrapper">
-                <i className={"bi " + (field.icon)} aria-hidden="true" />
-
-                <input
-                  type={field.type}
-                  name={field.name}
-                  value={editedPatient[field.name]}
-                  onChange={handleChange}
-                  readOnly={!isEditing}
-                />
-              </div>
-            </div>
-          ))}
-
-          <div className="profile-field">
-            <label>{isArabic ? 'النوع' : 'Gender'}</label>
-
-            <div className="profile-input-wrapper">
-              <i className="bi bi-gender-ambiguous" aria-hidden="true" />
-
-              <select
-                name="gender"
-                value={editedPatient.gender}
-                onChange={handleChange}
-                disabled={!isEditing}
-              >
-                <option value="male">
-                  {isArabic ? 'ذكر' : 'Male'}
-                </option>
-                <option value="female">
-                  {isArabic ? 'أنثى' : 'Female'}
-                </option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        {isEditing && (
-          <div className="profile-actions">
-            <button
-              className="profile-save-btn"
-              onClick={handleSave}
-            >
-              <i className="bi bi-floppy" aria-hidden="true" />
-              {isArabic ? 'حفظ التغييرات' : 'Save Changes'}
-            </button>
-
-            <button
-              className="profile-cancel-btn"
-              onClick={handleCancel}
-            >
-              <i className="bi bi-x-lg" aria-hidden="true" />
-              {isArabic ? 'إلغاء' : 'Cancel'}
-            </button>
-          </div>
-        )}
-
-      </div>
-    </div>
-  )
+      <button className="btn btn-primary mt-4" disabled={saving}>{saving ? (isArabic ? "جارٍ الحفظ..." : "Saving...") : (isArabic ? "حفظ التعديلات" : "Save Changes")}</button>
+    </form>
+  </div>;
 }
-
-export default Profile

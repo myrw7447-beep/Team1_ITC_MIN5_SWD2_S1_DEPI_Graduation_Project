@@ -1,64 +1,27 @@
 import PageHeader from "../../components/PageHeader.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
+import { useAdminStatistics } from "./useAdminStatistics.js";
 
-function Statistics() {
+export default function Statistics() {
   const { lang } = useLanguage();
   const isArabic = lang === "ar";
-
-  const stats = [
-    { title: ["المستخدمون", "Users"], number: "248", width: "100%" },
-    {
-      title: ["المواعيد المكتملة", "Completed Appointments"],
-      number: "64",
-      width: "72%",
-    },
-    {
-      title: ["الأطباء النشطون", "Active Doctors"],
-      number: "29",
-      width: "86%",
-    },
-    {
-      title: ["طلبات الانتظار", "Pending Requests"],
-      number: "7",
-      width: "28%",
-    },
+  const { statistics, loading, error } = useAdminStatistics();
+  const cards = [
+    ["totalUsers", isArabic ? "إجمالي المستخدمين" : "Total Users"],
+    ["activeUsers", isArabic ? "المستخدمون النشطون" : "Active Users"],
+    ["doctors", isArabic ? "الأطباء" : "Doctors"],
+    ["patients", isArabic ? "المرضى" : "Patients"],
+    ["completedAppointments", isArabic ? "المواعيد المكتملة" : "Completed Appointments"],
+    ["pendingAppointments", isArabic ? "المواعيد المجدولة" : "Scheduled Appointments"],
+    ["appointmentsToday", isArabic ? "مواعيد اليوم" : "Appointments Today"],
+    ["newUsersThisWeek", isArabic ? "مستخدمون جدد هذا الأسبوع" : "New Users This Week"],
   ];
-
-  return (
-    <div>
-      <PageHeader
-        title={isArabic ? "الإحصائيات" : "Statistics"}
-        subtitle={
-          isArabic
-            ? "إحصائيات ومؤشرات المنصة"
-            : "Platform statistics and indicators"
-        }
-      />
-
-      <div className="row g-3">
-        {stats.map((item) => (
-          <div className="col-12 col-md-6" key={item.title[1]}>
-            <div className="card-box p-4 h-100">
-              <div className="d-flex justify-content-between align-items-center mb-3">
-                <h6 className="mb-0">
-                  {item.title[isArabic ? 0 : 1]}
-                </h6>
-                <h4 className="mb-0">{item.number}</h4>
-              </div>
-
-              <div className="progress" style={{ height: "8px" }}>
-                <div
-                  className="progress-bar"
-                  role="progressbar"
-                  style={{ width: item.width }}
-                ></div>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+  return <div>
+    <PageHeader title={isArabic ? "الإحصائيات" : "Statistics"} subtitle={isArabic ? "مؤشرات مباشرة من قاعدة البيانات" : "Live metrics from the database"} />
+    {loading && <p>{isArabic ? "جارٍ تحميل الإحصائيات..." : "Loading statistics..."}</p>}
+    {error && <div className="alert alert-danger">{error}</div>}
+    {statistics && <div className="row g-3">
+      {cards.map(([key, label]) => <div className="col-12 col-sm-6 col-xl-3" key={key}><div className="card-box p-3 h-100"><div className="text-secondary">{label}</div><h3 className="mt-2 mb-0">{statistics[key] ?? 0}</h3></div></div>)}
+    </div>}
+  </div>;
 }
-
-export default Statistics;

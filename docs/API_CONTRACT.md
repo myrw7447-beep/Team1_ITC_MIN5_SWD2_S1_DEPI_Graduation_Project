@@ -137,10 +137,12 @@
 ### 5.3 المريض (`/me` — الـ id من الـ token مش من الـ URL)
 | Method | Path | الصلاحية | الوظيفة |
 |---|---|---|---|
-| `GET` | `/api/v1/me/profile` | P | الملف الشخصي والطبي الأساسي |
+| `GET` | `/api/v1/me/profile` | P | الملف الشخصي والطبي الأساسي مع الأطباء المرتبطين |
+| `PATCH` | `/api/v1/me/profile` | P | تحديث الاسم والبريد والهاتف والبيانات الطبية الأساسية |
 | `GET` | `/api/v1/me/lab-results` | P | التحاليل مع `status` + فلترة + pagination |
 | `GET` | `/api/v1/me/medications` | P | الأدوية (+ فلترة اختيارية `isActive`) |
 | `GET` | `/api/v1/me/appointments` | P | المواعيد |
+| `POST` | `/api/v1/me/appointments` | P | طلب موعد مع طبيب مرتبط مسبقًا بملف المريض |
 
 ### 5.4 الدكتور (لمرضاه فقط عبر `checkPatientAccess`)
 | Method | Path | الصلاحية | الوظيفة |
@@ -319,3 +321,18 @@ Field changes:
 | GET | `/api/v1/doctor/appointments` | D | Lists appointments created for the authenticated doctor and only for patients linked to that doctor. Supports `status`, pagination, and date sorting. The patient reference is populated with `user.name` and `user.email`. |
 
 The administrator API intentionally does not expose appointment or other clinical records. Notifications, messages, AI assistant, and global settings do not currently have backend endpoints/models and remain frontend-only until their API contracts are defined.
+
+
+## Frontend integration additions
+
+- `PATCH /me/profile` accepts optional `name`, `email`, `phone`, `dateOfBirth`, `gender`, and `bloodType`.
+- `POST /me/appointments` accepts `{ doctor, date, reason }`. The server only accepts active doctors already assigned to the authenticated patient's record; the server sets `patient` and `status`.
+- Frontend assistant requests use the same API base URL as the Express backend (`VITE_API_URL`). `VITE_ASSISTANT_API_URL` is no longer required.
+- Notifications and conversations are loaded and mutated through `/notifications` and `/messages/conversations` endpoints.
+
+
+## Doctor availability and patient booking
+
+- `PATCH /doctor/profile` accepts `weeklyAvailability` (weekday 0=Sunday through 6=Saturday, with named clinic periods and `HH:mm` start/end times in the doctor's clinic timezone) and `appointmentDuration` (10–120 minutes) and optional `clinicTimeZone` (defaults to `Africa/Cairo`).
+- `GET /me/doctors/available-slots?doctor={doctorId}&date=YYYY-MM-DD` returns only future, unbooked slots grouped by the doctor's configured periods.
+- `POST /me/appointments` accepts only an exact generated slot. The API rejects times outside the doctor's schedule and prevents duplicate active bookings. Cancelled appointments release their slot.
